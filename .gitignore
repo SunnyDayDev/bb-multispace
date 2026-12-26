@@ -1,0 +1,32 @@
+# Personal project notes
+/prompts/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# Local state and secrets
+*.sqlite*
+*.db-*
+.beads/*.jsonl
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+.npmrc
