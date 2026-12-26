@@ -1,0 +1,44 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Language: English. Write all artifacts, structural headings and SHALL/MUST requirements in English.
+  Follow [project rules](../AGENTS.md), [architecture](../docs/architecture.md),
+  [development](../docs/development.md) and the [capability index](README.md).
+  bb-multispace is a planned BB plugin. A space groups BB projects by topic.
+  Preserve default Home thread-list behavior within each project set. BB owns threads.
+  Separate membership and visibility rules from BB, navigation and storage adapters.
+  Validate external data. A view is not a security boundary. Integration is undecided.
+  Cover all customer-visible product logic with scenarios before implementation,
+  including rules, CLI, UI, API, plugins, adapters, error handling and recovery.
+  Group baselines in openspec/specs/<capability>/spec.md. For uncovered paths verify
+  current and directly related behavior using code, tests or synthetic reproduction,
+  record that baseline first, then specify the desired delta separately.
+  Keep process, maintenance, CI, helpers, tools, weights, model selection and configuration
+  details in docs. In mixed changes specify only the impact on customers.
+
+rules:
+  proposal:
+    - State the goal, affected users, capabilities being added or changed and explicit exclusions.
+    - Link the Beads issue and identify observable differences from current behavior.
+  specs:
+    - Give the expected observable outcome and at least one negative or boundary scenario for each behavior change.
+    - Distinguish baseline behavior from the delta and cover user-visible adapter errors.
+  design:
+    - Assess compatibility with BB, trust boundaries, failure risks, mitigations and rollback.
+    - Separate product rules from external adapters and document unresolved assumptions.
+  tasks:
+    - Use small independently verifiable tasks, each with a concrete acceptance check.
+    - Include scenario tests, regression checks, documentation and capability index updates.
+
+operations:
+  apply:
+    guidance:
+      - Work one scenario at a time. Write the smallest test and observe failure for the intended reason.
+      - Implement the minimum, refactor, rerun regression checks and mark the task complete.
+      - Commit test and implementation together when green. Do not write future tasks' tests ahead.
+  archive:
+    guidance:
+      - After review and fixes, compare every scenario against implementation and test results. Verify manually when needed.
+      - Sync deltas into baseline specs, update the index, archive and inspect the resulting files.
+      - Run npm run spec:check for strict validation and commit sync and archive separately in the same PR before merge.

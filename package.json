@@ -1,0 +1,16 @@
+{
+  "name": "bb-multispace",
+  "private": true,
+  "devDependencies": {
+    "@fission-ai/openspec": "2.4.2"
+  },
+  "scripts": {
+    "spec:check": "openspec validate --all --strict --no-interactive",
+    "ci:check": "node --test scripts/ci-scope.test.mjs"
+  },
+  "overrides": {
+    "@fission-ai/openspec": {
+      "skills": "1.12.2"
+    }
+  }
+}
