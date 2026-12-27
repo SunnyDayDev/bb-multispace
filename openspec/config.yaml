@@ -5,10 +5,10 @@ context: |
   Language: English. Write all artifacts, structural headings and SHALL/MUST requirements in English.
   Follow [project rules](../AGENTS.md), [architecture](../docs/architecture.md),
   [development](../docs/development.md) and the [capability index](README.md).
-  bb-multispace is a planned BB plugin. A space groups BB projects by topic.
+  bb-multispace is a BB plugin. A space groups BB projects by topic.
   Preserve default Home thread-list behavior within each project set. BB owns threads.
   Separate membership and visibility rules from BB, navigation and storage adapters.
-  Validate external data. A view is not a security boundary. Integration is undecided.
+  Validate external data. A view is not a security boundary. Use the paired Rail and list providers.
   Cover all customer-visible product logic with scenarios before implementation,
   including rules, CLI, UI, API, plugins, adapters, error handling and recovery.
   Group baselines in openspec/specs/<capability>/spec.md. For uncovered paths verify

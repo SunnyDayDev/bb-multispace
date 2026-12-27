@@ -1,8 +1,6 @@
 # bb-multispace
 
-A planned BB plugin for organizing projects by topic. Each space should show its own set of projects while retaining the familiar BB Home experience for chats, threads and sessions.
-
-This repository contains the development workflow. There is no installable plugin yet. The first design decision is how to scope projects while preserving BB's default list behavior.
+A BB plugin for organizing projects by topic in the Home sidebar. See [setup and rollback](docs/usage.md) and [upstream attribution](vendor/README.md).
 
 ## Quick start
 
@@ -17,7 +15,7 @@ npm run spec:check
 npm run ci:check
 ```
 
-OpenSpec 2.4.2 checks the structure of specs and active changes. An empty inventory is expected at bootstrap. The CI tests exercise change classification in disposable Git repositories. Neither check demonstrates plugin behavior.
+OpenSpec 2.4.2 checks the structure of specs and active changes. The CI tests exercise change classification in disposable Git repositories. Neither check demonstrates plugin behavior.
 
 ## Working on the project
 

@@ -35,5 +35,5 @@ jobs:
         run: |
           npm run lint --if-present
           npm run typecheck --if-present
-          npm run build --if-present
+          npm exec --yes --package=bb-app@0.52.0 -- npm run build
           npm run test --if-present

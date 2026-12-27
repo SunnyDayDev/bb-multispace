@@ -2,12 +2,14 @@
 
 ## Current coverage
 
-No plugin behavior has shipped. There are no baseline requirements, active product changes or application tests yet. The [architecture](../docs/architecture.md) records intent and open questions.
+[Project spaces](changes/archive/2026-12-27-add-project-spaces/proposal.md) introduced four capabilities. See the [architecture](../docs/architecture.md) and [acceptance report](../docs/acceptance.md) for the BB version, integration checks and remaining gaps.
 
 | Capability | Baseline specification | Scenario checks and evidence |
 | --- | --- | --- |
-
-When a capability lands, add a row linking to its file under [specs](specs/) and the real tests or reproducible manual checks. Record gaps explicitly. `npm run spec:check` validates structure only. `npm run ci:check` exercises CI decisions.
+| Project membership and cross-project trees | [project-spaces](specs/project-spaces/spec.md) | [Membership](../tests/membership.test.ts), [rendering](../tests/scope.test.tsx) |
+| Rail, switching and window-local history | [space-navigation](specs/space-navigation/spec.md) | [Rail](../tests/rail.test.tsx), [destinations](../tests/navigation.test.ts), [providers](../tests/providers.test.tsx) |
+| Settings and recovery | [space-settings](specs/space-settings/spec.md) | [Editor](../tests/editor.test.tsx), [storage](../tests/storage.test.ts), [refresh](../tests/synchronization.test.tsx) |
+| Scoped list and interactions | [space-thread-list](specs/space-thread-list/spec.md) | [Scope](../tests/scope.test.tsx), [paging](../tests/pages.test.tsx), [layout](../tests/preferences-sync.test.ts), [live checks](../docs/acceptance.md) |
 
 ## Coverage policy
 
