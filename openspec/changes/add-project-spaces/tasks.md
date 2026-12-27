@@ -28,7 +28,7 @@ Work one scenario at a time. For each observable change run its smallest failing
 - [x] 3.2 Test invalid RPC requests and unauthorized references. Verify refusal leaves the entire previous revision intact.
 - [x] 3.3 Test stale concurrent saves and verify a conflict offers reload without overwriting newer edits.
 - [x] 3.4 Build the settings editor for names, icons, membership and ordering. Test a rename and reorder retain stable space identity.
-- [ ] 3.5 Save an empty space and verify it remains selectable with a route back to membership editing.
+- [x] 3.5 Save an empty space and verify it remains selectable with a route back to membership editing.
 - [x] 3.6 Reject blank, reserved and duplicate names. Test field feedback and unchanged saved values.
 - [x] 3.7 Test cancellation and confirmation of removal. Verify Home stays fixed and deleting a space preserves all BB data.
 - [x] 3.8 Simulate a failed write and verify that a retained draft can be retried without false success.
@@ -43,10 +43,10 @@ Work one scenario at a time. For each observable change run its smallest failing
 - [x] 4.2 Simulate unavailable layout preferences. Verify retry and fallback do not overwrite saved options.
 - [x] 4.3 Resolve roots before building project buckets, grouping, reveal and selection. Repeat the three modes, five project sets and five active-thread cases with independently expected root-based IDs. Verify original project IDs are preserved.
 - [ ] 4.4 Test unread and pinned descendants in included and excluded trees. Verify only included activity contributes to rows, More and collapsed summaries, with no extra project header.
-- [ ] 4.5 Test shared read, pin and archive changes across spaces. Verify one BB conversation and consistent state after each action.
-- [ ] 4.6 Exercise sparse pages with active, archived and combined filters. Verify progress through excluded pages and deduplicated load-more results.
-- [ ] 4.7 Test confirmed archive exhaustion and empty membership. Verify an empty result without redundant fetching.
-- [ ] 4.8 Test failed and non-advancing pages, retry and late responses. Verify termination and no inclusion of rows from the previous space.
+- [x] 4.5 Test shared read, pin and archive changes across spaces. Verify one BB conversation and consistent state after each action.
+- [x] 4.6 Exercise sparse pages with active, archived and combined filters. Verify progress through excluded pages and deduplicated load-more results.
+- [x] 4.7 Test confirmed archive exhaustion and empty membership. Verify an empty result without redundant fetching.
+- [x] 4.8 Test failed and non-advancing pages, retry and late responses. Verify termination and no inclusion of rows from the previous space.
 - [ ] 4.9 Verify keyboard traversal, range selection and bulk actions across virtualized trees with children from the same project but different root projects. Test clearing an old selection on switch.
 - [ ] 4.10 Verify native split, rename, section move and pin ordering against Home. Check that the Move action appears only once.
 - [ ] 4.11 Test lifecycle confirmation with a collapsed cross-project descendant on disposable data. Verify BB's affected count, cancellation and applicable undo.
@@ -54,23 +54,23 @@ Work one scenario at a time. For each observable change run its smallest failing
 - [ ] 4.13 Cancel native compose and verify no thread, message or membership mutation.
 - [x] 4.14 Test Session Groups in an active project view with a shared project. Check grouping, masking and restoration without duplicate rows when disabled.
 - [x] 4.15 Test a child matching Session Groups with only the root project, only the child project and both selected. Expect one, zero and one reachable instances respectively.
-- [ ] 4.16 Load an archived child before its root and with the root filtered out. Verify membership across pages without forcing excluded rows into view.
-- [ ] 4.17 Fail an ancestor lookup and retry. Verify no premature empty result, incorrect root assignment or stale response after a switch.
+- [x] 4.16 Load an archived child before its root and with the root filtered out. Verify membership across pages without forcing excluded rows into view.
+- [x] 4.17 Fail an ancestor lookup and retry. Verify no premature empty result, incorrect root assignment or stale response after a switch.
 - [ ] 4.18 Document global search, creation defaults, shared actions and cross-project cascades. Verify the examples against the bundled list.
 
 ## 5. Space navigation
 
-- [ ] 5.1 Render saved space icons beneath Home in order. Test one click from Settings and from a plugin panel with exactly one current indicator.
-- [ ] 5.2 Test accessible names, keyboard activation and compact drawer dismissal against native controls.
-- [ ] 5.3 Return to Home twice. Verify all projects return and the current eligible thread stays open without duplicate navigation.
-- [ ] 5.4 Keep the current shared thread ahead of stored recall. Test an open child whose root alone is shared, including draft continuity and subsequent destination memory.
-- [ ] 5.5 Restore a remembered child beyond the loaded page by its own ID when the root project qualifies. Reject recall when only the child's project qualifies. Verify other split panes stay open.
-- [ ] 5.6 Test first use, stale IDs, inaccessible threads and archive eligibility. Verify default compose selection and no automatic submission.
+- [x] 5.1 Render saved space icons beneath Home in order. Test one click from Settings and from a plugin panel with exactly one current indicator.
+- [x] 5.2 Test accessible names, keyboard activation and compact drawer dismissal against native controls.
+- [x] 5.3 Return to Home twice. Verify all projects return and the current eligible thread stays open without duplicate navigation.
+- [x] 5.4 Keep the current shared thread ahead of stored recall. Test an open child whose root alone is shared, including draft continuity and subsequent destination memory.
+- [x] 5.5 Restore a remembered child beyond the loaded page by its own ID when the root project qualifies. Reject recall when only the child's project qualifies. Verify other split panes stay open.
+- [x] 5.6 Test first use, stale IDs, inaccessible threads and archive eligibility. Verify default compose selection and no automatic submission.
 - [ ] 5.7 Test independent selections and last threads in two windows across a provider remount. Restart BB and verify both windows open Home with saved definitions and cleared recall.
 - [ ] 5.8 Open a thread via search, link and creation. Verify Home follows a destination rooted outside the space and an included descendant keeps the active space.
 - [ ] 5.9 Change root membership or reparent the focused thread. Verify destination resolution and return to Home on active space deletion in all affected windows.
-- [ ] 5.10 Race two selections. Verify only the latest can commit list, route and indicator.
-- [ ] 5.11 Simulate failed root lookup and navigation. Verify retry preserves the prior confirmed view and destination memory.
+- [x] 5.10 Race two selections. Verify only the latest can commit list, route and indicator.
+- [x] 5.11 Simulate failed root lookup and navigation. Verify retry preserves the prior confirmed view and destination memory.
 - [ ] 5.12 Document and reproduce switching, shared-thread precedence and the limits of per-window memory.
 
 ## 6. Integration and review evidence

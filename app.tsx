@@ -1,8 +1,9 @@
+import { useNavigation, useSelection } from "./src/navigation";
 import { Editor } from "./src/editor";
 import { useSpaces } from "./src/use-spaces";
 import { experimental_useSidebarThreads } from "@get-bb/plugin-sdk/app";
 import { ThreadList } from "./vendor/thread-list/app.js";
-import { usePair } from "./src/providers.js";
+import { usePair, useDrawer } from "./src/providers.js";
 import {
   definePluginApp,
   type PluginThreadListProps,
@@ -13,14 +14,26 @@ function SpaceRail() {
   const paired = usePair("rail");
   return (
     <div className="contents" data-multispace-paired={paired}>
-      <Rail />
+      <Rail navigation={useNavigation(paired)} />
     </div>
   );
 }
 
 function SpaceList(props: PluginThreadListProps) {
-  usePair("list");
-  return <ThreadList {...props} />;
+  useDrawer(props.onNavigate);
+  const paired = usePair("list");
+  const { current } = useSpaces();
+  const id = useSelection();
+  const active = paired
+    ? current?.spaces.find((space) => space.id === id)
+    : null;
+  return (
+    <ThreadList
+      {...props}
+      key={active?.id ?? "home"}
+      projectIds={active?.projectIds}
+    />
+  );
 }
 
 function SpaceSettings() {

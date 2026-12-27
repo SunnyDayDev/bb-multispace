@@ -416,6 +416,7 @@ export function createSidebarProjectIdResolver(
 ): (thread: SidebarThread) => string {
   const sidebarProjectIdByThreadId = new Map<string, string>();
   return (thread) => {
+    if (thread.sidebarRootProjectId) return thread.sidebarRootProjectId;
     const cached = sidebarProjectIdByThreadId.get(thread.id);
     if (cached !== undefined) {
       return cached;

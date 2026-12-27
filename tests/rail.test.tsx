@@ -100,7 +100,6 @@ function renderRail(
   });
 }
 
-
 function badgeOf(element: HTMLElement): HTMLElement | null {
   return element.querySelector<HTMLElement>("[data-nav-rail-badge]");
 }
@@ -217,4 +216,39 @@ it("hands search to BB when visible", () => {
   expect(view.inspection.sidebarNavigationCalls).toEqual([
     { method: "activate", itemId: SEARCH.id, target: "current" },
   ]);
+});
+
+import { renderHook, act } from "@testing-library/react";
+import { usePair } from "../src/providers";
+const definitions = [
+  { id: "w", name: "Work", icon: "Layers", projectIds: ["A"] },
+  { id: "p", name: "Personal", icon: "Star", projectIds: [] },
+];
+it("places one-click destinations directly under Home from another panel", async () => {
+  const list = renderHook(() => usePair("list"));
+  const view = renderSlot(rail!, props("rail"), {
+    sidebarNavigation: { items: [PLUGINS], isHomeActive: false },
+    rpc: { readSpaces: () => ({ revision: 1, spaces: definitions }) },
+    sidebarThreads: {
+      projects: [{ id: "A", name: "Alpha" }],
+      threads: [],
+      sections: [],
+    },
+  });
+  const work = await screen.findByRole("button", { name: "Work" });
+  expect(
+    screen
+      .getAllByRole("button")
+      .slice(0, 4)
+      .map((b) => b.ariaLabel),
+  ).toEqual(["Home", "Work", "Personal", "Plugins"]);
+  fireEvent.click(work);
+  await act(async () => {});
+  expect(view.inspection.navigateCalls).toContainEqual(
+    expect.objectContaining({
+      method: "toCompose",
+      options: { projectId: "A" },
+    }),
+  );
+  list.unmount();
 });

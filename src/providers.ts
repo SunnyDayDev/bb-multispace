@@ -26,3 +26,16 @@ export function usePair(slot?: keyof typeof mounts) {
   }, [slot]);
   return useSyncExternalStore(subscribe, paired, () => false);
 }
+
+let dismiss: (() => void) | undefined;
+export function useDrawer(onNavigate: () => void) {
+  useLayoutEffect(() => {
+    dismiss = onNavigate;
+    return () => {
+      if (dismiss === onNavigate) dismiss = undefined;
+    };
+  }, [onNavigate]);
+}
+export function dismissDrawer() {
+  dismiss?.();
+}

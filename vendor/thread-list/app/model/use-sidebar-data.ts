@@ -1,4 +1,6 @@
-import { members, rootProjects, scopedRows } from "../../../../src/membership.js";
+import { useScan } from "../../../../src/pages";
+import { useRoots } from "../../../../src/use-roots";
+import { members, scopedRows } from "../../../../src/membership.js";
 import { createContext, useContext, useMemo } from "react";
 import { useAtomValue } from "jotai";
 import {
@@ -102,11 +104,15 @@ export function buildSidebarData(
   const hostsById = new Map(hosts.map((host) => [host.id, host]));
   for (const thread of threads) {
     const bucketId = roots?.get(thread.id) ?? thread.projectId;
+    const row =
+      bucketId === thread.projectId
+        ? thread
+        : { ...thread, sidebarRootProjectId: bucketId };
     const bucket = threadsByProjectId.get(bucketId);
     if (bucket === undefined) {
-      threadsByProjectId.set(bucketId, [thread]);
+      threadsByProjectId.set(bucketId, [row]);
     } else {
-      bucket.push(thread);
+      bucket.push(row);
     }
     if (thread.host !== null && !hostsById.has(thread.host.id)) {
       hostsById.set(thread.host.id, thread.host);
@@ -241,20 +247,104 @@ export function useListData(projectIds: readonly string[] | null) {
     experimental_enabled: preferencesReady,
     experimental_paginateActive: projectIds === null && paginate,
   });
-  return useMemo(() => {
-    const paging = { archived: state.experimental_archived, page: state.experimental_page };
+  const resolution = useRoots(state.threads, projectIds);
+  const data = useMemo(() => {
+    const paging = {
+      retryRoots: resolution.status === "error" ? resolution.retry : undefined,
+      archived: state.experimental_archived,
+      page: state.experimental_page,
+    };
     if (projectIds === null) return { ...getSidebarData(state), ...paging };
     const projects = members(state.projects, projectIds);
-    const roots = rootProjects(state.threads);
-    const rows = scopedRows(state.threads, projects.map(p => p.id), roots);
+    const { roots } = resolution;
+    const rows = scopedRows(
+      state.threads,
+      projects.map((p) => p.id),
+      roots,
+    );
     return {
-      ...buildSidebarData(state.status, rows, projects, state.sections, state.experimental_hosts, null, roots),
+      ...buildSidebarData(
+        resolution.status === "ready" ? state.status : resolution.status,
+        rows,
+        projects,
+        state.sections,
+        state.experimental_hosts,
+        null,
+        roots,
+      ),
       ...paging,
     };
-  }, [state, projectIds]);
+  }, [state, projectIds, resolution]);
+  const key = JSON.stringify([projectIds, lifecycles]);
+  const empty = !!projectIds && !data.projects.length;
+  const enabled =
+    !!projectIds && !empty && preferencesReady && data.status === "ready";
+  const displayed = data.projects.flatMap((p) => p.threads);
+  function ids(rows: readonly PluginSidebarThread[], archived: boolean) {
+    return rows.filter((r) => r.isArchived === archived).map((r) => r.id);
+  }
+  const active = useScan(
+    key,
+    ids(state.threads, false),
+    ids(displayed, false),
+    data.page,
+    enabled,
+  );
+  const archives = useScan(
+    key,
+    ids(state.threads, true),
+    ids(displayed, true),
+    data.archived ?? undefined,
+    enabled && !active.loading,
+  );
+  const stalled = active.error || archives.error;
+  const unavailable =
+    !!projectIds &&
+    (state.status === "error" ||
+      state.experimental_archived?.status === "error");
+  const loading = active.loading || archives.loading;
+  const retry = active.error
+    ? active.retry
+    : archives.error
+      ? archives.retry
+      : undefined;
+  return {
+    ...data,
+    unavailable,
+    retry,
+    status:
+      stalled || unavailable
+        ? ("error" as const)
+        : loading && !displayed.length
+          ? ("loading" as const)
+          : data.status,
+    scanning: loading,
+    page:
+      empty || stalled
+        ? undefined
+        : !projectIds || !data.page
+          ? data.page
+          : {
+              ...data.page,
+              isFetchingNextPage: active.loading,
+              fetchNextPage: async () => active.more(),
+            },
+    archived:
+      empty || stalled
+        ? null
+        : !projectIds || !data.archived
+          ? data.archived
+          : {
+              ...data.archived,
+              isFetchingNextPage: archives.loading,
+              fetchNextPage: async () => archives.more(),
+            },
+  };
 }
 
-export const ListData = createContext<ReturnType<typeof useListData> | null>(null);
+export const ListData = createContext<ReturnType<typeof useListData> | null>(
+  null,
+);
 
 export function useSidebarData() {
   const data = useContext(ListData);

@@ -1,3 +1,4 @@
+import type { useNavigation } from "../../src/navigation";
 import { forwardRef, type ComponentProps, type ReactNode } from "react";
 import {
   experimental_SidebarNavigationIcon as SidebarNavigationIcon,
@@ -112,7 +113,11 @@ function RailItem({ item }: { item: ExperimentalSidebarNavigationItem }) {
   );
 }
 
-export function Rail() {
+export function Rail({
+  navigation,
+}: {
+  navigation: ReturnType<typeof useNavigation>;
+}) {
   const { items, isHomeActive, actions } = experimental_useSidebarNavigation();
 
   const destinations = items.filter(
@@ -134,15 +139,35 @@ export function Rail() {
         <div className="flex min-h-0 w-full flex-1 flex-col items-center gap-1.5 overflow-y-auto py-0.5 [scrollbar-width:none]">
           <RailButton
             label="Home"
-            active={isHomeActive}
+            active={isHomeActive && !navigation.active}
             onClick={(event) =>
-              actions.goHome({
-                target: isNewViewClick(event) ? "tab" : "current",
-              })
+              navigation.active && !isNewViewClick(event)
+                ? void navigation.choose(null)
+                : actions.goHome({
+                    target: isNewViewClick(event) ? "tab" : "current",
+                  })
             }
           >
             <Icon name="Home" aria-hidden="true" />
           </RailButton>
+          {navigation.failed && (
+            <RailButton
+              label="Space switch failed. Retry"
+              onClick={navigation.retry}
+            >
+              <Icon name="RefreshCw" aria-hidden="true" />
+            </RailButton>
+          )}
+          {navigation.spaces.map((space) => (
+            <RailButton
+              key={space.id}
+              label={space.name}
+              active={isHomeActive && navigation.active?.id === space.id}
+              onClick={() => navigation.choose(space)}
+            >
+              <Icon name={space.icon} aria-hidden="true" />
+            </RailButton>
+          ))}
           {visible.map((item) => (
             <RailItem key={item.id} item={item} />
           ))}

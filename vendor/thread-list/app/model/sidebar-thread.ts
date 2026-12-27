@@ -1,3 +1,5 @@
 import type { PluginSidebarThread } from "@get-bb/plugin-sdk/app";
 
-export type SidebarThread = PluginSidebarThread;
+export type SidebarThread = PluginSidebarThread & {
+  sidebarRootProjectId?: string;
+};

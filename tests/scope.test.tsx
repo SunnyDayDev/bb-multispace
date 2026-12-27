@@ -39,6 +39,7 @@ async function mount(
   activeThreadId,
   input = threads,
   prefs = {},
+  options = {},
 ) {
   setPreferencesMirrorStorageForTest(null);
   const view = renderSlot(
@@ -53,6 +54,7 @@ async function mount(
     },
     {
       sidebarThreads: { projects, sections: [], threads: input },
+      ...options,
       rpc: {
         listPreferences: () => ({
           preferences: { ...defaultPreferences(), organizationMode, ...prefs },
@@ -112,5 +114,88 @@ it.each([
     expect([...snapshot.threadIds].sort()).toEqual(expected.sort());
     view.unmount();
     expect(registry.has(root)).toBe(false);
+  },
+);
+
+it("offers the settings route for an empty space", async () => {
+  const view = await mount("project", [], null);
+  document.querySelector("button[aria-label='Edit space membership']")?.click();
+  expect(view.inspection.navigateCalls).toContainEqual(
+    expect.objectContaining({ method: "experimental_toSettings" }),
+  );
+});
+const archivedChild = { ...threads[1], archivedAt: 8, isArchived: true };
+const ancestors = async () => ({
+  threads: [{ threadId: "child", ancestorIds: ["root"] }],
+});
+const lookup = (experimental_listAncestors = ancestors) => ({
+  sdk: {
+    threads: { experimental_listAncestors, list: async () => [threads[0]] },
+  },
+});
+it("places an archived child in its absent root's project without injecting the parent", async () => {
+  await mount(
+    "project",
+    ["A"],
+    "child",
+    [archivedChild],
+    { threadLifecycles: ["archived"] },
+    lookup(),
+  );
+  expect(visible()).toEqual(["child"]);
+});
+
+it("withholds failed ancestor reads until retry", async () => {
+  const get = vi
+    .fn()
+    .mockRejectedValueOnce(Error("offline"))
+    .mockImplementation(ancestors);
+  await mount(
+    "project",
+    ["A"],
+    null,
+    [archivedChild],
+    { threadLifecycles: ["archived"] },
+    lookup(get),
+  );
+  expect(visible()).toEqual([]);
+  const button = document.querySelector('[aria-label="Retry thread lookup"]');
+  expect(button).toBeTruthy();
+  await act(async () => button.click());
+  expect(visible()).toEqual(["child"]);
+});
+
+it.each([
+  [[], true],
+  [["A"], false],
+])(
+  "confirms an empty archive for %j without fetching",
+  async (selection, hasNextPage) => {
+    const fetchNextPage = vi.fn(async () => {});
+    await mount(
+      "project",
+      selection,
+      null,
+      [{ ...threads[3], isArchived: true }],
+      { threadLifecycles: ["archived"] },
+      {
+        sidebarThreads: {
+          projects,
+          threads: [{ ...threads[3], isArchived: true }],
+          experimental_archived: {
+            status: "ready",
+            hasNextPage,
+            fetchNextPage,
+          },
+        },
+      },
+    );
+    expect(fetchNextPage).not.toHaveBeenCalled();
+    expect(document.body.textContent).toMatch(
+      /No threads|No available projects/,
+    );
+    expect(
+      document.querySelector('[aria-label="Load more archived threads"]'),
+    ).toBeNull();
   },
 );
