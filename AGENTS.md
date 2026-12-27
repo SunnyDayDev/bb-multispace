@@ -17,6 +17,8 @@ Run `bd where` and confirm this project's embedded database before writing. Find
 
 Beads owns priority, dependencies and status. OpenSpec owns requirements and the implementation plan in `tasks.md`. Avoid mirroring individual checklist items. Put the issue ID in the proposal and [PR](.github/pull_request_template.md), and add the change ID and PR URL as they become available with `bd update <id> --append-notes "…"`. After delivery close with `bd close <id> --reason "…"` citing verification and the merged PR. Keep the tracker local. Never enable automatic sync or reinitialize a database.
 
+Publish only the [reviewed Beads snapshot](.beads/README.md) in `.beads/issues.jsonl` when sharing issues. Check for private content before staging it. Keep raw exports, personal identifiers, notes and the embedded store local.
+
 ## Product scope
 
 Cover all customer-visible product logic in OpenSpec. Write scenarios before implementing any new or changed behavior. Group baselines by capability in `openspec/specs/<capability>/spec.md`. Cover product rules, CLI, UI, API, plugin and adapter behavior, errors and recovery. Each change needs an expected result and a negative or boundary scenario. Keep product rules separate from BB integration and persistence. Check SDK support before assuming host behavior.

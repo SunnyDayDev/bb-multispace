@@ -14,11 +14,13 @@ npm run ci:check
 
 OpenSpec is pinned to 2.4.2. The scoped npm override selects `skills` 1.12.2 to avoid the older dependency on `tar` 7 flagged by npm audit. Recheck `npm audit` and project skill generation in a disposable directory when updating these tools. Keep the lockfile and [Codex project skills](../.agents/skills/) together. There is no global CLI requirement.
 
-### Local Beads
+### Beads and the public issue snapshot
 
 With `bd` 1.3.4, check `bd where` and `bd ready --json`. Verify the prefix and path against the [tracker notes](../.beads/README.md). If a different project appears, stop before writing. Each fresh clone needs its own local database or a deliberately restored backup.
 
 Beads 1.3.4 may initialize Git and commit neighboring files. For a fresh clone without a database, run `bd init --non-interactive --skip-hooks --skip-agents --init-if-missing` in an empty directory named `bb-multispace` outside any checkout. Transfer only the new embedded store and missing Beads files, preserving existing project metadata and ignore rules. Never copy the temporary Git directory. Set `git config --local beads.role maintainer` only if no role exists. Verify the database path again before claiming work. Do not configure sync by default.
+
+To seed a new empty database, follow the [snapshot import instructions](../.beads/README.md). Issues are shared through a reviewed JSONL snapshot. Keep the live database local.
 
 ## From idea to merge
 
@@ -39,6 +41,6 @@ The [workflow](../.github/workflows/test.yml) installs with `npm ci --ignore-scr
 
 ## Hosting
 
-The public repository is [SunnyDayDev/bb-multispace](https://github.com/SunnyDayDev/bb-multispace). Keep personal prompts and local Beads data out of published branches.
+The public repository is [SunnyDayDev/bb-multispace](https://github.com/SunnyDayDev/bb-multispace). Keep personal prompts and raw Beads data out of published branches.
 
 GitHub protects `main` for everyone, including administrators. Submit changes through a PR, keep the branch up to date and wait for the GitHub Actions `checks` job and one approving review from another contributor with write access. New commits invalidate stale approvals. Squash and Merge is the only enabled merge method.

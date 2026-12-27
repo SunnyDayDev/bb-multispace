@@ -21,6 +21,6 @@ OpenSpec 2.4.2 checks the structure of specs and active changes. An empty invent
 
 ## Working on the project
 
-Run `bd where` to confirm the [local Beads database](.beads/README.md), then `bd ready --json` to find available work. A fresh clone does not include issue data. Use [development setup](docs/development.md) before writing to a new database.
+Browse the [public Beads snapshot](.beads/issues.jsonl). Run `bd where` to confirm the [local Beads database](.beads/README.md), then `bd ready --json` to find available work. See [development setup](docs/development.md) to initialize a fresh clone and import the snapshot.
 
 Start with the [architecture](docs/architecture.md), [capability index](openspec/README.md) and [contributor instructions](AGENTS.md). See the [documentation guide](docs/README.md) for workflow and checks.
