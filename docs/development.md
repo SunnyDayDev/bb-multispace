@@ -29,7 +29,7 @@ To seed a new empty database, follow the [snapshot import instructions](../.bead
 3. During Apply, work through tasks one scenario at a time. Confirm a meaningful failing test, make it pass, refactor and rerun checks. Record completion. Keep test and implementation together. Add actual application checks to npm and CI with the first runtime code.
 4. Review the diff and untracked files. Run the checks above plus applicable application commands, `git diff --check` and `git status --short --branch`. When authorized, submit a [PR](../.github/pull_request_template.md) and link it to Beads and OpenSpec.
 5. Resolve review feedback. Manually trace each scenario to code and evidence. Sync deltas, update the [index](../openspec/README.md), archive in the same PR and rerun checks. Use the separate archive commit specified in [AGENTS.md](../AGENTS.md).
-6. After final approval and green CI, merge only when authorized using GitHub Squash and Merge. Close the issue with the result. A release needs separate authorization.
+6. After reviewing the final diff and confirming green CI, merge only with explicit user authorization using GitHub Squash and Merge. Close the issue with the result. A release needs separate authorization.
 
 ## CI decisions
 
@@ -43,4 +43,4 @@ The [workflow](../.github/workflows/test.yml) installs with `npm ci --ignore-scr
 
 The public repository is [SunnyDayDev/bb-multispace](https://github.com/SunnyDayDev/bb-multispace). Keep personal prompts and raw Beads data out of published branches.
 
-GitHub protects `main` for everyone, including administrators. Submit changes through a PR, keep the branch up to date and wait for the GitHub Actions `checks` job and one approving review from another contributor with write access. New commits invalidate stale approvals. Squash and Merge is the only enabled merge method.
+GitHub protects `main` for everyone, including administrators. Submit changes through a PR, keep the branch up to date and wait for the GitHub Actions `checks` job to pass. Solo development requires zero approving GitHub reviews. Review the final diff yourself and address any feedback. Squash and Merge is the only enabled merge method.

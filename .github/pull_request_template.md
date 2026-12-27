@@ -14,4 +14,4 @@
 
 - [ ] Reviewed each affected scenario against implementation and test results.
 - [ ] If applicable, synced the delta, updated the index and archived the change in a separate commit.
-- [ ] Final CI passed and approval covers the final revision.
+- [ ] Reviewed the final diff, confirmed green CI and received explicit authorization to merge.
