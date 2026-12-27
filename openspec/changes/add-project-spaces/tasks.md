@@ -13,14 +13,14 @@ Work one scenario at a time. For each observable change run its smallest failing
 
 ## 2. Project membership
 
-- [ ] 2.1 Test overlapping collections by BB project ID. Verify a rename and second worktree preserve one shared member.
-- [ ] 2.2 Cover new and implicit personal projects. Verify Home includes them and named spaces require explicit membership.
-- [ ] 2.3 Remove access to the last member and recreate its name with a new ID. Verify the space stays empty and the old target cannot be recalled.
-- [ ] 2.4 Remove a shared project from one space. Verify only trees rooted there leave that space, with BB records and membership elsewhere unchanged.
-- [ ] 2.5 Test a pinned root in A, child in B and grandchild in C. Verify A alone includes the full eligible tree without unrelated B or C roots.
-- [ ] 2.6 Verify B and C without A exclude the entire tree, even when a descendant is pinned. Check Home and overlapping spaces for duplicates and unchanged BB links.
-- [ ] 2.7 Move a branch to another root and then detach it in BB. Verify all descendants follow the new root after each update.
-- [ ] 2.8 Document root-based membership and tree examples in the user guide and check them against the synthetic fixtures.
+- [x] 2.1 Test overlapping collections by BB project ID. Verify a rename and second worktree preserve one shared member.
+- [x] 2.2 Cover new and implicit personal projects. Verify Home includes them and named spaces require explicit membership.
+- [x] 2.3 Remove access to the last member and recreate its name with a new ID. Verify the space stays empty and the old target cannot be recalled.
+- [x] 2.4 Remove a shared project from one space. Verify only trees rooted there leave that space, with BB records and membership elsewhere unchanged.
+- [x] 2.5 Test a pinned root in A, child in B and grandchild in C. Verify A alone includes the full eligible tree without unrelated B or C roots.
+- [x] 2.6 Verify B and C without A exclude the entire tree, even when a descendant is pinned. Check Home and overlapping spaces for duplicates and unchanged BB links.
+- [x] 2.7 Move a branch to another root and then detach it in BB. Verify all descendants follow the new root after each update.
+- [x] 2.8 Document root-based membership and tree examples in the user guide and check them against the synthetic fixtures.
 
 ## 3. Space settings
 

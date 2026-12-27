@@ -14,3 +14,9 @@ bb plugin install .
 Open Settings → Appearance. Choose **Multispace Rail** for Navigation and **Multispace Thread list** for the thread list. BB's Automatic option can also select them. Both must be active in the same window. With only one selected, including when using Top list, Home shows the full list and spaces are unavailable. Multispace leaves BB's choices alone.
 
 To roll back, select **Rail** and **Thread list** in Appearance, or disable Multispace in Plugins. Keep BB's bundled Navigation and Thread list plugins enabled. Their IDs are `navigation/rail` and `thread-list/thread-list`. No app rebuild is required. Uninstalling can delete plugin data.
+
+## Which projects appear
+
+Home includes every available BB project. Named spaces can overlap. They use BB project IDs, so a rename or a second worktree keeps membership. Add new projects and BB's implicit personal project explicitly. Losing access to the last member leaves an empty space. A replacement with the same name has a different identity.
+
+A whole tree follows its topmost parent. For a root in A, a child in B and a grandchild in C, selecting A includes all three eligible rows. Selecting B and C without A includes none of that tree, even with a pinned descendant. Other B and C roots still qualify. Move the child under D and its branch follows D. Detach it and the branch follows B. Moving a project out of a space leaves its BB threads and other spaces intact.
