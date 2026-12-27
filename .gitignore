@@ -22,6 +22,7 @@ coverage/
 *.sqlite*
 *.db-*
 .beads/*.jsonl
+!/.beads/issues.jsonl
 .env
 .env.*
 !.env.example
