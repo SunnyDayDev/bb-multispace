@@ -1,3 +1,4 @@
+import { members, rootProjects, scopedRows } from "../../../../src/membership.js";
 import { createContext, useContext, useMemo } from "react";
 import { useAtomValue } from "jotai";
 import {
@@ -95,13 +96,15 @@ export function buildSidebarData(
   sections: readonly PluginSidebarSection[],
   hosts: readonly SidebarHost[] = [],
   previous: SidebarData | null = null,
+  roots?: ReadonlyMap<string, string | undefined>,
 ): SidebarData {
   const threadsByProjectId = new Map<string, SidebarThread[]>();
   const hostsById = new Map(hosts.map((host) => [host.id, host]));
   for (const thread of threads) {
-    const bucket = threadsByProjectId.get(thread.projectId);
+    const bucketId = roots?.get(thread.id) ?? thread.projectId;
+    const bucket = threadsByProjectId.get(bucketId);
     if (bucket === undefined) {
-      threadsByProjectId.set(thread.projectId, [thread]);
+      threadsByProjectId.set(bucketId, [thread]);
     } else {
       bucket.push(thread);
     }
@@ -217,7 +220,7 @@ export function useSidebarProjectName(
   return projectId === null ? undefined : projectNamesById.get(projectId);
 }
 
-export function useSidebarData() {
+export function useListData(projectIds: readonly string[] | null) {
   const lifecycles = useAtomValue(sidebarThreadLifecyclesAtom);
   const preferencesReady = usePreferencesReady();
   const mode = useAtomValue(sidebarOrganizationModeAtom);
@@ -236,16 +239,27 @@ export function useSidebarData() {
   const state = experimental_useSidebarThreads({
     experimental_lifecycles: lifecycles,
     experimental_enabled: preferencesReady,
-    experimental_paginateActive: paginate,
+    experimental_paginateActive: projectIds === null && paginate,
   });
-  return useMemo(
-    () => ({
-      ...getSidebarData(state),
-      archived: state.experimental_archived,
-      page: state.experimental_page,
-    }),
-    [state],
-  );
+  return useMemo(() => {
+    const paging = { archived: state.experimental_archived, page: state.experimental_page };
+    if (projectIds === null) return { ...getSidebarData(state), ...paging };
+    const projects = members(state.projects, projectIds);
+    const roots = rootProjects(state.threads);
+    const rows = scopedRows(state.threads, projects.map(p => p.id), roots);
+    return {
+      ...buildSidebarData(state.status, rows, projects, state.sections, state.experimental_hosts, null, roots),
+      ...paging,
+    };
+  }, [state, projectIds]);
+}
+
+export const ListData = createContext<ReturnType<typeof useListData> | null>(null);
+
+export function useSidebarData() {
+  const data = useContext(ListData);
+  if (!data) throw new Error("Missing list data");
+  return data;
 }
 
 export function useSidebarMachineHosts(

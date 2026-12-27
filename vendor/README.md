@@ -9,3 +9,5 @@ Derived from [get-bb/bb at d7a3c5d](https://github.com/get-bb/bb/tree/d7a3c5d715
 When updating, compare both upstream plugins, regenerate the UI from the same revision, check the runtime shims and SDK pin, and rerun the standalone and live checks.
 
 The preference synchronization tests in [tests/preferences-sync.test.ts](../tests/preferences-sync.test.ts) derive from the same upstream revision. The list reads and writes through a validated relay to the original plugin. It refreshes on focus, reconnection and periodically while visible. A failed read retains the layout and makes preferences read-only until a successful refresh.
+
+The list entry supplies one filtered dataset to the original selection, reveal and grouping consumers. The sidebar model buckets a scoped row by its root project and passes the original row through for rendering and actions. Home retains the upstream data cache and paging. The model fixtures come from the same upstream source and are used by the rendering tests.

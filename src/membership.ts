@@ -39,10 +39,10 @@ export function rootProjects(rows: readonly TreeRow[]) {
 
 export function scopedRows<T extends TreeRow>(
   rows: readonly T[], selection: readonly string[] | null,
+  roots = rootProjects(rows),
 ) {
   const unique = [...new Map(rows.map(row => [row.id, row])).values()];
   if (selection === null) return unique;
-  const roots = rootProjects(rows);
   const allowed = new Set(selection);
   return unique.filter(row => {
     const project = roots.get(row.id);

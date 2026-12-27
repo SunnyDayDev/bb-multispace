@@ -41,7 +41,7 @@ Work one scenario at a time. For each observable change run its smallest failing
 
 - [x] 4.1 Connect the bundled layout preferences and change notifications. Test parity with Home for sort, group, collapse, metadata and visibility settings.
 - [x] 4.2 Simulate unavailable layout preferences. Verify retry and fallback do not overwrite saved options.
-- [ ] 4.3 Resolve roots before building project buckets, grouping, reveal and selection. Repeat the three modes, five project sets and five active-thread cases with independently expected root-based IDs. Verify original project IDs are preserved.
+- [x] 4.3 Resolve roots before building project buckets, grouping, reveal and selection. Repeat the three modes, five project sets and five active-thread cases with independently expected root-based IDs. Verify original project IDs are preserved.
 - [ ] 4.4 Test unread and pinned descendants in included and excluded trees. Verify only included activity contributes to rows, More and collapsed summaries, with no extra project header.
 - [ ] 4.5 Test shared read, pin and archive changes across spaces. Verify one BB conversation and consistent state after each action.
 - [ ] 4.6 Exercise sparse pages with active, archived and combined filters. Verify progress through excluded pages and deduplicated load-more results.
@@ -52,7 +52,7 @@ Work one scenario at a time. For each observable change run its smallest failing
 - [ ] 4.11 Test lifecycle confirmation with a collapsed cross-project descendant on disposable data. Verify BB's affected count, cancellation and applicable undo.
 - [ ] 4.12 Test group-specific thread creation. Verify BB receives the expected project, environment and placement defaults.
 - [ ] 4.13 Cancel native compose and verify no thread, message or membership mutation.
-- [ ] 4.14 Test Session Groups in an active project view with a shared project. Check grouping, masking and restoration without duplicate rows when disabled.
+- [x] 4.14 Test Session Groups in an active project view with a shared project. Check grouping, masking and restoration without duplicate rows when disabled.
 - [ ] 4.15 Test a child matching Session Groups with only the root project, only the child project and both selected. Expect one, zero and one reachable instances respectively.
 - [ ] 4.16 Load an archived child before its root and with the root filtered out. Verify membership across pages without forcing excluded rows into view.
 - [ ] 4.17 Fail an ancestor lookup and retry. Verify no premature empty result, incorrect root assignment or stale response after a switch.

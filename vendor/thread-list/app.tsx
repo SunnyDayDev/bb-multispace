@@ -1,3 +1,4 @@
+import { ListData, useListData } from "./app/model/use-sidebar-data.js";
 import {
   type PluginThreadListProps,
 } from "@get-bb/plugin-sdk/app";
@@ -10,16 +11,19 @@ import { ThreadSelectionProvider } from "./app/selection/threadSelection.js";
 import { SidebarScrollAreaProvider } from "./app/ui/sidebar.js";
 
 export function ThreadList({
+  projectIds = null,
   activeThreadId,
   isCompactViewport,
   onNavigate,
   experimental_scrollElement,
-}: PluginThreadListProps) {
+}: PluginThreadListProps & { projectIds?: readonly string[] | null }) {
+  const data = useListData(projectIds);
   return (
     <CompactViewportOverrideProvider isCompactViewport={isCompactViewport}>
       <SidebarScrollAreaProvider scrollElement={experimental_scrollElement}>
         <TooltipProvider>
           <PreferencesSync />
+          <ListData.Provider value={data}>
           <ThreadListReveal />
           <ThreadSelectionProvider activeThreadId={activeThreadId}>
             <ProjectList
@@ -27,6 +31,7 @@ export function ThreadList({
               onProjectSelect={onNavigate}
             />
           </ThreadSelectionProvider>
+          </ListData.Provider>
         </TooltipProvider>
       </SidebarScrollAreaProvider>
     </CompactViewportOverrideProvider>
