@@ -1,6 +1,6 @@
 # bb-multispace
 
-A BB plugin for organizing projects by topic in the Home sidebar. Work in progress. See [setup and rollback](docs/usage.md) and [upstream attribution](vendor/README.md).
+A BB plugin for organizing projects by topic in the Home sidebar. See [setup and rollback](docs/usage.md) and [upstream attribution](vendor/README.md).
 
 ## Quick start
 
@@ -15,7 +15,7 @@ npm run spec:check
 npm run ci:check
 ```
 
-OpenSpec 2.4.2 checks the structure of specs and active changes. An empty inventory is expected at bootstrap. The CI tests exercise change classification in disposable Git repositories. Neither check demonstrates plugin behavior.
+OpenSpec 2.4.2 checks the structure of specs and active changes. The CI tests exercise change classification in disposable Git repositories. Neither check demonstrates plugin behavior.
 
 ## Working on the project
 

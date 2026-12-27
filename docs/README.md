@@ -2,7 +2,9 @@
 
 | Question | Where to look |
 | --- | --- |
-| What should a space control? | [Architecture and unresolved decisions](architecture.md) |
+| What should a space control? | [Architecture and integration](architecture.md) |
+| How do I use the plugin? | [Setup and rollback](usage.md) |
+| What did the live checks show? | [Acceptance evidence](acceptance.md) |
 | What is already specified and verified? | [Capability index](../openspec/README.md) |
 | How do I set up, check and submit a change? | [Development](development.md) |
 | Which rules apply to agents and contributors? | [Project instructions](../AGENTS.md) |

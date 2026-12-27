@@ -1,32 +1,15 @@
-# Architecture and design questions
+# Multispace architecture
 
-## Intent
+## Scope and compatibility
 
-People working on unrelated topics should be able to switch between independent project collections in BB. For example, a work space and a personal space would each expose the familiar thread list for their own projects. A person should not have to maintain a second copy of their conversations.
+Multispace organizes Home by project. It grants no permissions and stores no conversations. BB 0.52.0 exposes exclusive providers for navigation and the thread list. Its SDK has no project filter on the bundled list. Multispace registers its own pair and keeps the bundled plugins available. [Source provenance](../vendor/README.md) records the exact BB revision. Upgrades require reviewing both components and the UI registry against upstream.
 
-This describes the design goal. No runtime, persistence format or integration strategy has been selected.
+## Data flow
 
-## Vocabulary and boundaries
+- [Settings](../src/editor.tsx) edit a local draft. The [server](../src/storage.ts) validates references, uses the RPC user's ID and replaces the versioned SQLite document only at the expected revision. Realtime signals invalidate readers. [Refresh](../src/use-spaces.ts) retains the last valid data across failed reads.
+- The [Rail](../src/navigation.ts) and [list](../app.tsx) share the same confirmed definition and mounted-provider signals per window. [Destination selection](../src/destination.ts) checks the focused and remembered threads by ID. Confirmation commits the new mode. Reloading the window discards selection and recall.
+- [Membership](../src/membership.ts) follows parent links before bucketing by project. [Missing roots](../src/use-roots.ts) use authorized ancestor and thread queries. The list preserves the actual project and thread IDs for actions. Named spaces request complete active input and [scan sparse pages](../src/pages.ts) until a match, exhaustion or retryable failure.
+- The [layout relay](../server.ts) uses the bundled Thread list RPC contract. Preferences are shared across spaces. Only the original plugin registers the section move action.
+- [Session Groups interoperability](../src/scope.tsx) uses a window-local WeakMap under `Symbol.for("bb.sidebar.threadScope.v1")`, keyed by the mounted list element. A revision marker on the element signals changes. Ready snapshots contain eligible active IDs before collapse and virtualization. Home, loading and error are explicit states. Unmount removes the entry. This contract requires Session Groups 0.5.0 or later when that plugin is present.
 
-| Term | Meaning in this project |
-| --- | --- |
-| Home | The default BB view whose list behavior is the reference for comparison. |
-| Space | A proposed named view with its own set of BB projects. Independence here concerns organization. It gives no access-control guarantee. |
-| Membership | The relationship between a space and a BB project. Whether a project can belong to several spaces is open. |
-| Project | A project identified by BB. A checkout or worktree is an execution context for a project. |
-| Thread | A BB conversation, also called a chat or session in the product brief. BB owns its history and lifecycle. |
-
-## Design constraints
-
-Keep membership and visibility rules independent of BB UI components and storage. Describe observable rules in [capability specs](../openspec/README.md) before implementing them. Keep host data access, navigation, persistence and error translation behind adapters. Validate persisted values and host references at these boundaries. Filtering a view must respect existing BB permissions.
-
-The BB plugin guide describes the bundled `thread-list` plugin and an exclusive `experimental_threadList` slot. Replacing the list could lose native interactions. Explore whether the installed SDK can scope the bundled list directly before considering a replacement. Check the actual SDK and compare behavior with Home on synthetic projects. Include ordering, pinning, sections, unread state, navigation and thread creation in that comparison.
-
-## Questions for exploration
-
-- Does Home remain an all-project view? What happens to new projects and threads without a project?
-- Can the same project appear in two spaces? What happens to the active thread when switching to a space that excludes it?
-- Where do membership and the current selection live across windows, devices and restarts?
-- How should deleted projects, unavailable host data and invalid saved state appear? What remains usable if the plugin is disabled?
-
-Document decisions here when verified. The current Node.js and npm setup supports development tools only.
+See the [capability index](../openspec/README.md), [setup and rollback](usage.md) and [integration evidence](acceptance.md).
