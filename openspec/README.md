@@ -11,6 +11,14 @@
 | Settings and recovery | [space-settings](specs/space-settings/spec.md) | [Editor](../tests/editor.test.tsx), [storage](../tests/storage.test.ts), [refresh](../tests/synchronization.test.tsx) |
 | Scoped list and interactions | [space-thread-list](specs/space-thread-list/spec.md) | [Scope](../tests/scope.test.tsx), [paging](../tests/pages.test.tsx), [layout](../tests/preferences-sync.test.ts), [live checks](../docs/acceptance.md) |
 
+### Icon picker and Rail acceptance
+
+[Show space icons](changes/archive/2026-12-27-show-space-icons/proposal.md) extends space settings and navigation. The [editor](../tests/editor.test.tsx), [storage](../tests/storage.test.ts) and [Rail](../tests/rail.test.tsx) tests run alongside these BB 0.52.0 checks on synthetic data.
+
+- Changing Folder to Star updated just the preview. Reloading without saving restored Folder. Escape returned focus without changing the draft. The chevron had a 12 px inset.
+- All 48 symbols rendered. A saved new icon matched the Rail after reload. The original eight keys still round-trip. The final choice was reachable by vertical scrolling at compact width.
+- The frame matched inactive icons in both themes. Only the current destination was highlighted. Home remained usable without a frame when no spaces were available.
+
 ## Coverage policy
 
 Cover all customer-visible product logic. Specify scenarios before changing behavior. Group requirements by capability in `openspec/specs/<capability>/spec.md`. Include product rules, CLI, UI, API, plugin and adapter behavior, visible errors and recovery. Each change needs the expected outcome and a negative or boundary case.

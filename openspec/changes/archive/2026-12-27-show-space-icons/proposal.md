@@ -23,4 +23,4 @@ None.
 
 ## Impact
 
-[Beads](../../../.beads/README.md) issue `bb-multispace-eu0` affects the settings editor, Rail and tests. The editor and server share the expanded icon list. Existing selections, the storage format, navigation actions and save workflow stay unchanged.
+[Beads](../../../../.beads/README.md) issue `bb-multispace-eu0` affects the settings editor, Rail and tests. The editor and server share the expanded icon list. Existing selections, the storage format, navigation actions and save workflow stay unchanged.
