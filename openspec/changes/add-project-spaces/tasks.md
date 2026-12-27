@@ -4,7 +4,7 @@ Work one scenario at a time. For each observable change run its smallest failing
 
 ## 1. Standalone providers
 
-- [ ] 1.1 Set up the plugin package, pinned SDK, build and test toolchain. Verify a clean locked install, type check, lint, test and build without changes to BB.
+- [x] 1.1 Set up the plugin package, pinned SDK, build and test toolchain. Verify a clean locked install, type check, lint, test and build without changes to BB.
 - [ ] 1.2 Adapt the upstream Rail with its New thread header under a unique plugin identity. Test that search, badges, More, settings and customization still work.
 - [ ] 1.3 Package the upstream list and required registry UI with attribution. Verify `bb plugin types --check .` and `bb plugin build` resolve without a BB source checkout.
 - [ ] 1.4 Test both providers on disposable BB against the bundled pair. Confirm the full Home list and ordinary route transitions work before introducing filtering.
