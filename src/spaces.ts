@@ -7,8 +7,55 @@ export const icons = [
   "Star",
   "Zap",
   "Home",
+
+  "ToolCase",
+  "Target",
+  "ListTodo",
+  "Calendar",
+  "Clock",
+  "ChartColumn",
+
+  "Code",
+  "Terminal",
+  "GitBranch",
+  "Bug",
+  "Workflow",
+  "Bot",
+
+  "Brain",
+  "Beaker",
+  "Puzzle",
+  "Palette",
+  "Explore",
+  "Coffee",
+
+  "MessageSquare",
+  "Mail",
+  "BellDot",
+  "Megaphone02",
+  "Mic",
+  "Play",
+
+  "Globe",
+  "Cloud",
+  "Browser",
+  "Laptop",
+  "Smartphone",
+  "Keyboard",
+
+  "FileText",
+  "Edit",
+  "Paperclip",
+  "Pin",
+  "Link",
+  "Archive",
+
   "Settings",
   "PanelLeft",
+  "GridView",
+  "Search",
+  "Lock",
+  "SecurityCheck",
 ] as const;
 const id = z.string().trim().min(1).max(128);
 const space = z.strictObject({

@@ -49,7 +49,7 @@
       "skills": "1.12.2"
     }
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "keywords": [
     "bb-plugin",
