@@ -70,3 +70,25 @@ it("returns the newer collection for reload on a concurrent save", async () => {
   expect(second).toEqual({ conflict: true, current: first.current });
   expect(await a.read()).toEqual(first.current);
 });
+
+it("round-trips an expanded icon alongside all original space icons", async () => {
+  const host = server();
+  const original = [
+    "Layers",
+    "Folder",
+    "UserRound",
+    "Star",
+    "Zap",
+    "Home",
+    "Settings",
+    "PanelLeft",
+  ];
+  const spaces = [...original, "Palette"].map((icon, i) => ({
+    ...space,
+    id: "s" + i,
+    name: "Space " + i,
+    icon,
+  }));
+  await host.save({ revision: 0, spaces });
+  expect(await host.read()).toEqual({ revision: 1, spaces });
+});

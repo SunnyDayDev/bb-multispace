@@ -120,6 +120,7 @@ export function Rail({
 }) {
   const { items, isHomeActive, actions } = experimental_useSidebarNavigation();
 
+  const hasSpaces = navigation.spaces.length > 0;
   const destinations = items.filter(
     (item) => item.action.kind !== "new-thread",
   );
@@ -137,19 +138,39 @@ export function Rail({
         className="flex min-h-0 flex-1 flex-col items-center pb-2"
       >
         <div className="flex min-h-0 w-full flex-1 flex-col items-center gap-1.5 overflow-y-auto py-0.5 [scrollbar-width:none]">
-          <RailButton
-            label="Home"
-            active={isHomeActive && !navigation.active}
-            onClick={(event) =>
-              navigation.active && !isNewViewClick(event)
-                ? void navigation.choose(null)
-                : actions.goHome({
-                    target: isNewViewClick(event) ? "tab" : "current",
-                  })
+          <div
+            role={hasSpaces ? "group" : undefined}
+            aria-label={hasSpaces ? "Spaces" : undefined}
+            className={
+              hasSpaces
+                ? "flex shrink-0 flex-col items-center gap-1.5 rounded-xl border border-current p-1 text-muted-foreground"
+                : "contents"
             }
           >
-            <Icon name="Home" aria-hidden="true" />
-          </RailButton>
+            <RailButton
+              label="Home"
+              active={isHomeActive && !navigation.active}
+              onClick={(event) =>
+                navigation.active && !isNewViewClick(event)
+                  ? void navigation.choose(null)
+                  : actions.goHome({
+                      target: isNewViewClick(event) ? "tab" : "current",
+                    })
+              }
+            >
+              <Icon name="Home" aria-hidden="true" />
+            </RailButton>
+            {navigation.spaces.map((space) => (
+              <RailButton
+                key={space.id}
+                label={space.name}
+                active={isHomeActive && navigation.active?.id === space.id}
+                onClick={() => navigation.choose(space)}
+              >
+                <Icon name={space.icon} aria-hidden="true" />
+              </RailButton>
+            ))}
+          </div>
           {navigation.failed && (
             <RailButton
               label="Space switch failed. Retry"
@@ -158,16 +179,6 @@ export function Rail({
               <Icon name="RotateCcw" aria-hidden="true" />
             </RailButton>
           )}
-          {navigation.spaces.map((space) => (
-            <RailButton
-              key={space.id}
-              label={space.name}
-              active={isHomeActive && navigation.active?.id === space.id}
-              onClick={() => navigation.choose(space)}
-            >
-              <Icon name={space.icon} aria-hidden="true" />
-            </RailButton>
-          ))}
           {visible.map((item) => (
             <RailItem key={item.id} item={item} />
           ))}

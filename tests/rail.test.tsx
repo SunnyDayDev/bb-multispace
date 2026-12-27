@@ -236,6 +236,12 @@ it("places one-click destinations directly under Home from another panel", async
     },
   });
   const work = await screen.findByRole("button", { name: "Work" });
+  const group = screen.getByRole("group", { name: "Spaces" });
+  expect(
+    within(group)
+      .getAllByRole("button")
+      .map((b) => b.ariaLabel),
+  ).toEqual(["Home", "Work", "Personal"]);
   expect(
     screen
       .getAllByRole("button")
@@ -278,8 +284,10 @@ it("follows a newly created thread after compose and a link under an included pa
   const first = await mount(null, [root]);
   fireEvent.click(await screen.findByRole("button", { name: "Work" }));
   await act(async () => {});
-  const selected = () =>
-    document.querySelector('[aria-current="page"]')?.ariaLabel;
+  const selected = () => {
+    const group = screen.getByRole("group", { name: "Spaces" });
+    return within(group).getByRole("button", { current: "page" }).ariaLabel;
+  };
   expect(selected()).toBe("Work");
   first.unmount();
   const second = await mount("link", [root, link]);
@@ -339,3 +347,30 @@ it("uses the Rail's confirmed revision even if the list cannot refetch definitio
     ),
   ).toEqual(["A"]);
 });
+
+it.each([
+  { paired: true, spaces: [] },
+  { paired: false, spaces: definitions },
+])(
+  "leaves Home unframed without available spaces (paired $paired)",
+  async ({ paired, spaces }) => {
+    const list = paired ? renderHook(() => usePair("list")) : null;
+    const view = renderSlot(rail!, props("rail"), {
+      sidebarNavigation: { items: [PLUGINS], isHomeActive: false },
+      rpc: { readSpaces: () => ({ revision: 1, spaces }) },
+      sidebarThreads: { projects: [], threads: [], sections: [] },
+    });
+    await act(async () => {});
+    expect(screen.queryByRole("group", { name: "Spaces" })).toBeNull();
+    const buttons = screen.getAllByRole("button");
+    expect(buttons.slice(0, 2).map((b) => b.ariaLabel)).toEqual([
+      "Home",
+      "Plugins",
+    ]);
+    fireEvent.click(buttons[0]);
+    expect(view.inspection.sidebarNavigationCalls).toEqual([
+      { method: "goHome", target: "current" },
+    ]);
+    list?.unmount();
+  },
+);

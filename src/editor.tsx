@@ -1,4 +1,11 @@
 import { useState } from "react";
+import { Icon } from "@/components/ui/icon";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { icons, nameErrors, type Collection, type Space } from "./spaces";
 
 export interface Project {
@@ -12,6 +19,57 @@ interface Props {
   save: (
     draft: Collection,
   ) => Promise<{ conflict: boolean; current: Collection }>;
+}
+
+function SpaceIconPicker({
+  space,
+  onChange,
+}: {
+  space: Space;
+  onChange: (icon: Space["icon"]) => void;
+}) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        type="button"
+        aria-label={`Icon for ${space.name.trim() || "new space"}: ${space.icon}`}
+        title={space.icon}
+        className="inline-flex h-9 items-center gap-2 rounded-md bg-muted px-3 hover:bg-state-hover focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <Icon name={space.icon} className="size-4" aria-hidden="true" />
+        <Icon
+          name="ChevronDown"
+          className="size-3.5 text-muted-foreground"
+          aria-hidden="true"
+        />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="start"
+        mobileTitle="Choose icon"
+        className="min-h-0 overflow-y-auto overscroll-contain md:max-h-[var(--radix-dropdown-menu-content-available-height)]"
+        aria-label="Choose icon"
+      >
+        <div className="grid grid-cols-6 gap-1">
+          {icons.map((icon) => (
+            <DropdownMenuItem
+              key={icon}
+              role="menuitemradio"
+              aria-checked={space.icon === icon}
+              title={icon}
+              textValue={icon}
+              className="h-11 min-w-11 justify-center aria-checked:bg-accent aria-checked:ring-1 aria-checked:ring-inset aria-checked:ring-foreground/40 md:h-9 md:min-w-9"
+              onSelect={() => {
+                if (icon !== space.icon) onChange(icon);
+              }}
+            >
+              <Icon name={icon} aria-hidden="true" />
+              <span className="sr-only">{icon}</span>
+            </DropdownMenuItem>
+          ))}
+        </div>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
 }
 
 export function Editor({ current, projects, save }: Props) {
@@ -58,18 +116,10 @@ export function Editor({ current, projects, save }: Props) {
           className="flex flex-col gap-3 rounded-xl border p-3"
         >
           <div className="flex flex-wrap items-center gap-2">
-            <select
-              className="rounded-md bg-muted p-2 text-sm"
-              aria-label="Icon"
-              value={space.icon}
-              onChange={(e) =>
-                update(i, { icon: e.target.value as Space["icon"] })
-              }
-            >
-              {icons.map((icon) => (
-                <option key={icon}>{icon}</option>
-              ))}
-            </select>
+            <SpaceIconPicker
+              space={space}
+              onChange={(icon) => update(i, { icon })}
+            />
             <input
               aria-invalid={!!errors[i]}
               aria-label="Space name"
