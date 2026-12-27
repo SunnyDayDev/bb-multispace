@@ -1,11 +1,21 @@
+import { Editor } from "./src/editor";
+import { useSpaces } from "./src/use-spaces";
+import { experimental_useSidebarThreads } from "@get-bb/plugin-sdk/app";
 import { ThreadList } from "./vendor/thread-list/app.js";
 import { usePair } from "./src/providers.js";
-import { definePluginApp, type PluginThreadListProps } from "@get-bb/plugin-sdk/app";
+import {
+  definePluginApp,
+  type PluginThreadListProps,
+} from "@get-bb/plugin-sdk/app";
 import { Rail, RailNewThreadButton } from "./vendor/navigation/Rail.js";
 
 function SpaceRail() {
   const paired = usePair("rail");
-  return <div className="contents" data-multispace-paired={paired}><Rail /></div>;
+  return (
+    <div className="contents" data-multispace-paired={paired}>
+      <Rail />
+    </div>
+  );
 }
 
 function SpaceList(props: PluginThreadListProps) {
@@ -15,14 +25,40 @@ function SpaceList(props: PluginThreadListProps) {
 
 function SpaceSettings() {
   const paired = usePair();
-  return <p role="status">{paired ? "Both providers are active." : "Space switching requires both providers."}</p>;
+  const spaces = useSpaces();
+  const { projects, status } = experimental_useSidebarThreads();
+  return (
+    <div className="flex flex-col gap-3">
+      <p role="status">
+        {paired
+          ? "Both providers are active."
+          : "Space switching requires both providers."}
+      </p>
+      {(spaces.error || status === "error") && (
+        <p role="alert">
+          Could not load spaces or projects.{" "}
+          <button className="underline" onClick={() => void spaces.reload()}>
+            Reload
+          </button>
+        </p>
+      )}
+      {spaces.current && status === "ready" && (
+        <Editor
+          current={spaces.current}
+          projects={projects}
+          save={spaces.save}
+        />
+      )}
+    </div>
+  );
 }
 
 export default definePluginApp((app) => {
   app.slots.settingsSection({
     id: "spaces",
     title: "Project spaces",
-    description: "In Settings → Appearance, choose Multispace Rail for navigation and Multispace Thread list for threads.",
+    description:
+      "In Settings → Appearance, choose Multispace Rail for navigation and Multispace Thread list for threads.",
     component: SpaceSettings,
   });
   app.slots.experimental_sidebarNavigation({

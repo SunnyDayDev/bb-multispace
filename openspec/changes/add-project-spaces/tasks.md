@@ -24,18 +24,18 @@ Work one scenario at a time. For each observable change run its smallest failing
 
 ## 3. Space settings
 
-- [ ] 3.1 Implement versioned, user-scoped reads and atomic saves. Test reload, isolation by server and user, and absence of thread content in storage.
-- [ ] 3.2 Test invalid RPC requests and unauthorized references. Verify refusal leaves the entire previous revision intact.
-- [ ] 3.3 Test stale concurrent saves and verify a conflict offers reload without overwriting newer edits.
-- [ ] 3.4 Build the settings editor for names, icons, membership and ordering. Test a rename and reorder retain stable space identity.
+- [x] 3.1 Implement versioned, user-scoped reads and atomic saves. Test reload, isolation by server and user, and absence of thread content in storage.
+- [x] 3.2 Test invalid RPC requests and unauthorized references. Verify refusal leaves the entire previous revision intact.
+- [x] 3.3 Test stale concurrent saves and verify a conflict offers reload without overwriting newer edits.
+- [x] 3.4 Build the settings editor for names, icons, membership and ordering. Test a rename and reorder retain stable space identity.
 - [ ] 3.5 Save an empty space and verify it remains selectable with a route back to membership editing.
-- [ ] 3.6 Reject blank, reserved and duplicate names. Test field feedback and unchanged saved values.
-- [ ] 3.7 Test cancellation and confirmation of removal. Verify Home stays fixed and deleting a space preserves all BB data.
-- [ ] 3.8 Simulate a failed write and verify that a retained draft can be retried without false success.
-- [ ] 3.9 Test corrupt or unavailable initial state. Verify Home and reload remain usable without writing empty defaults.
-- [ ] 3.10 Test a confirmed missing reference. Verify an unavailable membership can be removed without revealing restricted project details.
-- [ ] 3.11 Reconcile revisions across windows and after reconnect. Simulate an interrupted refresh and verify saved memberships survive.
-- [ ] 3.12 Document the editor and recovery actions. Reproduce save, conflict and reload from the guide.
+- [x] 3.6 Reject blank, reserved and duplicate names. Test field feedback and unchanged saved values.
+- [x] 3.7 Test cancellation and confirmation of removal. Verify Home stays fixed and deleting a space preserves all BB data.
+- [x] 3.8 Simulate a failed write and verify that a retained draft can be retried without false success.
+- [x] 3.9 Test corrupt or unavailable initial state. Verify Home and reload remain usable without writing empty defaults.
+- [x] 3.10 Test a confirmed missing reference. Verify an unavailable membership can be removed without revealing restricted project details.
+- [x] 3.11 Reconcile revisions across windows and after reconnect. Simulate an interrupted refresh and verify saved memberships survive.
+- [x] 3.12 Document the editor and recovery actions. Reproduce save, conflict and reload from the guide.
 
 ## 4. Scoped thread list
 
@@ -53,7 +53,7 @@ Work one scenario at a time. For each observable change run its smallest failing
 - [ ] 4.12 Test group-specific thread creation. Verify BB receives the expected project, environment and placement defaults.
 - [ ] 4.13 Cancel native compose and verify no thread, message or membership mutation.
 - [x] 4.14 Test Session Groups in an active project view with a shared project. Check grouping, masking and restoration without duplicate rows when disabled.
-- [ ] 4.15 Test a child matching Session Groups with only the root project, only the child project and both selected. Expect one, zero and one reachable instances respectively.
+- [x] 4.15 Test a child matching Session Groups with only the root project, only the child project and both selected. Expect one, zero and one reachable instances respectively.
 - [ ] 4.16 Load an archived child before its root and with the root filtered out. Verify membership across pages without forcing excluded rows into view.
 - [ ] 4.17 Fail an ancestor lookup and retry. Verify no premature empty result, incorrect root assignment or stale response after a switch.
 - [ ] 4.18 Document global search, creation defaults, shared actions and cross-project cascades. Verify the examples against the bundled list.

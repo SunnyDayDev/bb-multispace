@@ -20,3 +20,9 @@ To roll back, select **Rail** and **Thread list** in Appearance, or disable Mult
 Home includes every available BB project. Named spaces can overlap. They use BB project IDs, so a rename or a second worktree keeps membership. Add new projects and BB's implicit personal project explicitly. Losing access to the last member leaves an empty space. A replacement with the same name has a different identity.
 
 A whole tree follows its topmost parent. For a root in A, a child in B and a grandchild in C, selecting A includes all three eligible rows. Selecting B and C without A includes none of that tree, even with a pinned descendant. Other B and C roots still qualify. Move the child under D and its branch follows D. Detach it and the branch follows B. Moving a project out of a space leaves its BB threads and other spaces intact.
+
+## Edit spaces
+
+Open Plugins → Multispace → Settings. Choose **Add space**, pick an icon and enter a unique name. Home is reserved. Check the projects to include, move the space up or down with the arrows and choose **Save spaces**. An empty space is valid. Confirm removal and save to delete just the space.
+
+To check concurrent editing, leave a draft open in a second window. Save a change in the first. The second keeps its draft and blocks an outdated save. Copy any edits you want to keep, choose **Reload** and reapply them to the newer version. After a failed write use **Retry**. If loading fails, use **Reload** to read the saved version again. Remove unavailable memberships before saving. Settings belong to your BB account on this server.

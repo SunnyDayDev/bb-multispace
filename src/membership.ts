@@ -1,14 +1,16 @@
 export function members<T extends { id: string }>(
-  projects: readonly T[], selection: readonly string[] | null,
+  projects: readonly T[],
+  selection: readonly string[] | null,
 ): T[] {
-  const remaining = new Set(selection ?? projects.map(project => project.id));
-  return projects.filter(project => remaining.delete(project.id));
+  const remaining = new Set(selection ?? projects.map((project) => project.id));
+  return projects.filter((project) => remaining.delete(project.id));
 }
 
 export function includesRoot(
-  available: readonly {id: string}[], projectId: string,
+  available: readonly { id: string }[],
+  projectId: string,
 ): boolean {
-  return available.some(project => project.id === projectId);
+  return available.some((project) => project.id === projectId);
 }
 
 export interface TreeRow {
@@ -18,7 +20,7 @@ export interface TreeRow {
 }
 
 export function rootProjects(rows: readonly TreeRow[]) {
-  const byId = new Map(rows.map(row => [row.id, row]));
+  const byId = new Map(rows.map((row) => [row.id, row]));
   const roots = new Map<string, string | undefined>();
   for (const row of byId.values()) {
     const path = new Set<string>();
@@ -38,13 +40,14 @@ export function rootProjects(rows: readonly TreeRow[]) {
 }
 
 export function scopedRows<T extends TreeRow>(
-  rows: readonly T[], selection: readonly string[] | null,
+  rows: readonly T[],
+  selection: readonly string[] | null,
   roots = rootProjects(rows),
 ) {
-  const unique = [...new Map(rows.map(row => [row.id, row])).values()];
+  const unique = [...new Map(rows.map((row) => [row.id, row])).values()];
   if (selection === null) return unique;
   const allowed = new Set(selection);
-  return unique.filter(row => {
+  return unique.filter((row) => {
     const project = roots.get(row.id);
     return project !== undefined && allowed.has(project);
   });

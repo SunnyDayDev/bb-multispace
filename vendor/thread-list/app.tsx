@@ -1,7 +1,6 @@
+import { Scope } from "../../src/scope.js";
 import { ListData, useListData } from "./app/model/use-sidebar-data.js";
-import {
-  type PluginThreadListProps,
-} from "@get-bb/plugin-sdk/app";
+import { type PluginThreadListProps } from "@get-bb/plugin-sdk/app";
 import { CompactViewportOverrideProvider } from "@/components/ui/hooks/use-compact-viewport";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { PreferencesSync } from "./app/preferences/PreferencesSync.js";
@@ -24,13 +23,15 @@ export function ThreadList({
         <TooltipProvider>
           <PreferencesSync />
           <ListData.Provider value={data}>
-          <ThreadListReveal />
-          <ThreadSelectionProvider activeThreadId={activeThreadId}>
-            <ProjectList
-              activeThreadId={activeThreadId}
-              onProjectSelect={onNavigate}
-            />
-          </ThreadSelectionProvider>
+            <Scope data={data} selection={projectIds}>
+              <ThreadListReveal />
+              <ThreadSelectionProvider activeThreadId={activeThreadId}>
+                <ProjectList
+                  activeThreadId={activeThreadId}
+                  onProjectSelect={onNavigate}
+                />
+              </ThreadSelectionProvider>
+            </Scope>
           </ListData.Provider>
         </TooltipProvider>
       </SidebarScrollAreaProvider>

@@ -6,14 +6,16 @@ const mounts = { rail: 0, list: 0 };
 const observers = new Set<() => void>();
 function subscribe(notify: () => void) {
   observers.add(notify);
-  return () => { observers.delete(notify); };
+  return () => {
+    observers.delete(notify);
+  };
 }
 function paired() {
   return mounts.rail > 0 && mounts.list > 0;
 }
 function change(slot: keyof typeof mounts, delta: number) {
   mounts[slot] += delta;
-  observers.forEach(notify => notify());
+  observers.forEach((notify) => notify());
 }
 
 export function usePair(slot?: keyof typeof mounts) {
