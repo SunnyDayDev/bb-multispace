@@ -1,8 +1,6 @@
 # bb-multispace
 
-A planned BB plugin for organizing projects by topic. Each space should show its own set of projects while retaining the familiar BB Home experience for chats, threads and sessions.
-
-This repository contains the development workflow. There is no installable plugin yet. The first design decision is how to scope projects while preserving BB's default list behavior.
+A BB plugin for organizing projects by topic in the Home sidebar. Work in progress. See [setup and rollback](docs/usage.md) and [upstream attribution](vendor/README.md).
 
 ## Quick start
 

@@ -33,7 +33,7 @@ To seed a new empty database, follow the [snapshot import instructions](../.bead
 
 ## CI decisions
 
-The [workflow](../.github/workflows/test.yml) installs with `npm ci --ignore-scripts` and always runs strict validation and [CI policy tests](../scripts/ci-scope.test.mjs). No application scripts exist yet. The workflow runs `lint`, `typecheck`, `build` and `test` when defined and applicable.
+The [workflow](../.github/workflows/test.yml) installs with `npm ci --ignore-scripts` and always runs strict validation and [CI policy tests](../scripts/ci-scope.test.mjs). The build uses the installed BB CLI locally and bb-app 0.52.0 in CI. The workflow runs `lint`, `typecheck`, `build` and `test` when defined and applicable.
 
 - [Scope detection](../scripts/ci-scope.mjs) compares push endpoints or the PR head against its merge base. A nonempty diff confined to `openspec/` skips application checks. Moves count on both sides.
 - A mixed PR normally runs all checks. On synchronization, only a spec-only increment from an ancestor can reuse a successful run of this PR workflow for the exact previous SHA. The run title records the PR number and base SHA at trigger time. A push run cannot qualify.
