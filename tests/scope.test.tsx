@@ -199,3 +199,188 @@ it.each([
     ).toBeNull();
   },
 );
+
+const activity = threads.map((t) => ({
+  ...t,
+  isUnread: t.id === "child",
+  indicator: t.id === "child" ? "unread" : "none",
+  isPinned: t.id === "child",
+  pinnedAt: t.id === "child" ? 2 : null,
+}));
+it.each(["project", "machine", "chronological"])(
+  "keeps pinned activity with its root in %s",
+  async (mode) => {
+    await mount(mode, ["B"], null, activity, { hiddenGroups: ["project:A"] });
+    expect(visible()).toEqual(["other"]);
+    expect(document.body.textContent).not.toMatch(/More|child|Pinned/);
+    cleanup();
+    resetPreferencesSyncForTest();
+    await mount(mode, ["A"], null, activity);
+    expect(visible()).toEqual(["child", "leaf", "root"]);
+    expect(document.querySelector('[aria-label="New thread in B"]')).toBeNull();
+    expect(document.body.textContent).toContain("Pinned");
+  },
+);
+
+it("limits collapsed project summaries to eligible activity", async () => {
+  const spy = vi.spyOn(
+    await import("../vendor/thread-list/app/list/groupRollups"),
+    "useHiddenThreadsStatus",
+  );
+  await mount(
+    "project",
+    ["A", "B"],
+    null,
+    activity.map((t) => ({ ...t, isPinned: false, pinnedAt: null })),
+    { collapsedProjects: ["A", "B"] },
+  );
+  expect(visible()).toEqual([]);
+  const groups = spy.mock.calls.map(([rows]) =>
+    rows.filter((t) => t.isUnread).map((t) => t.id),
+  );
+  spy.mockRestore();
+  expect(groups).toContainEqual(["child"]);
+  expect(groups).toContainEqual([]);
+});
+
+it("uses the same eligible sequence for windowed shortcuts, range and bulk actions", async () => {
+  const { ThreadSelectionStore, collectVisibleThreadIds } =
+    await import("../vendor/thread-list/app/selection/threadSelection");
+  const { encodeSidebarWindowedNavigationEntries } =
+    await import("../vendor/thread-list/app/list/sidebarThreadShortcuts");
+  const { scopedRows } = await import("../src/membership");
+  const input = [
+    ...threads,
+    row("outside", "C"),
+    row("second", "B", "outside"),
+  ];
+  const included = scopedRows(input, ["A"]);
+  const store = new ThreadSelectionStore();
+  const scroll = document.createElement("div");
+  const first = document.createElement("a"),
+    last = document.createElement("a"),
+    middle = document.createElement("div");
+  first.dataset.sidebarThreadId = "root";
+  middle.dataset.sidebarWindowedNav = encodeSidebarWindowedNavigationEntries(
+    included
+      .filter((t) => t.projectId === "B")
+      .map((t) => ({ threadId: t.id, projectId: t.projectId })),
+  );
+  last.dataset.sidebarThreadId = "leaf";
+  scroll.append(first, middle, last);
+  store.setListedThreads(new Map(included.map((t) => [t.id, t])));
+  store.setScrollElement(scroll);
+  store.setActiveThreadId("root");
+  expect(collectVisibleThreadIds(first, scroll)).toEqual([
+    "root",
+    "child",
+    "leaf",
+  ]);
+  expect(
+    store.handleClick(
+      "leaf",
+      { shiftKey: true, metaKey: false, ctrlKey: false },
+      last,
+    ),
+  ).toBe(true);
+  expect(store.getSelectionThreads().map((t) => t.id)).toEqual([
+    "root",
+    "child",
+    "leaf",
+  ]);
+  store.setListedThreads(
+    new Map(scopedRows(input, ["C"]).map((t) => [t.id, t])),
+  );
+  expect(store.getSelectionThreads()).toEqual([]);
+});
+
+it.each([null, ["A", "B"]])(
+  "respects BB pin order in %j after a reorder",
+  async (selection) => {
+    const input = threads.map((t) =>
+      ["root", "other"].includes(t.id)
+        ? {
+            ...t,
+            isPinned: true,
+            pinnedAt: t.id === "root" ? 10 : 1,
+            pinSortKey: t.id === "root" ? "b" : "a",
+          }
+        : t,
+    );
+    await mount("project", selection, null, input);
+    expect(
+      [...document.querySelectorAll("a[data-sidebar-thread-id]")].map(
+        (el) => el.dataset.sidebarThreadId,
+      ),
+    ).toEqual(["other", "root", "child", "leaf"]);
+  },
+);
+
+it("sends a worktree's project and environment to native compose", async () => {
+  const { makeSidebarEnvironment } =
+    await import("../vendor/thread-list/app/model/fixtures");
+  const environment = makeSidebarEnvironment({
+    id: "worktree",
+    isWorktree: true,
+    branchName: "fix",
+  });
+  const input = [threads[0], row("sibling", "A")].map((t) => ({
+    ...t,
+    environment,
+  }));
+  const view = await mount("project", ["A"], null, input, {
+    environmentGrouping: true,
+  });
+  document.querySelector('[aria-label="New thread in environment"]')?.click();
+  expect(view.inspection.navigateCalls).toContainEqual({
+    method: "toCompose",
+    options: {
+      environmentId: "worktree",
+      projectId: "A",
+      placement: { pinned: false, sectionId: null },
+      focusPrompt: true,
+    },
+  });
+});
+
+it.each([true, false])(
+  "retains pinned or custom section placement, pinned %s",
+  async (pinned) => {
+    const input = [
+      {
+        ...threads[0],
+        sectionId: "s",
+        pinnedAt: pinned ? 1 : null,
+        isPinned: pinned,
+      },
+    ];
+    const view = await mount(
+      "chronological",
+      ["A"],
+      null,
+      input,
+      {},
+      {
+        sidebarThreads: {
+          projects,
+          threads: input,
+          sections: [{ id: "s", name: "Sprint", createdAt: 1, updatedAt: 1 }],
+        },
+      },
+    );
+    document
+      .querySelector(
+        '[aria-label="New thread in ' +
+          (pinned ? "Pinned" : "Sprint section") +
+          '"]',
+      )
+      ?.click();
+    expect(view.inspection.navigateCalls).toContainEqual({
+      method: "toCompose",
+      options: {
+        placement: { pinned, sectionId: pinned ? null : "s" },
+        focusPrompt: true,
+      },
+    });
+  },
+);

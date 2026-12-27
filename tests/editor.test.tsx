@@ -52,7 +52,7 @@ it("adds and reorders while keeping identity and memberships", async () => {
     target: { value: "Library" },
   });
   fireEvent.change(screen.getAllByLabelText("Icon")[1], {
-    target: { value: "BookOpen" },
+    target: { value: "UserRound" },
   });
   fireEvent.click(screen.getAllByLabelText("Books")[1]);
   click("Move Library up");
@@ -61,7 +61,7 @@ it("adds and reorders while keeping identity and memberships", async () => {
   expect(save.mock.calls[0][0].spaces).toEqual([
     {
       id: expect.any(String),
-      icon: "BookOpen",
+      icon: "UserRound",
       name: "Library",
       projectIds: ["B"],
     },

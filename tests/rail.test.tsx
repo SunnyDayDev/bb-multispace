@@ -252,3 +252,90 @@ it("places one-click destinations directly under Home from another panel", async
   );
   list.unmount();
 });
+
+it("follows a newly created thread after compose and a link under an included parent", async () => {
+  const list = renderHook(() => usePair("list"));
+  const root = { id: "root", projectId: "A", parentThreadId: null };
+  const link = { id: "link", projectId: "B", parentThreadId: "root" };
+  const created = { id: "new", projectId: "B", parentThreadId: null };
+  const mount = async (threadId, threads) => {
+    const view = renderSlot(rail!, props("rail"), {
+      context: { threadId },
+      sidebarNavigation: { items: [PLUGINS], isHomeActive: true },
+      rpc: { readSpaces: () => ({ revision: 1, spaces: definitions }) },
+      sidebarThreads: {
+        projects: [
+          { id: "A", name: "Alpha" },
+          { id: "B", name: "Beta" },
+        ],
+        threads,
+        sections: [],
+      },
+    });
+    await act(async () => {});
+    return view;
+  };
+  const first = await mount(null, [root]);
+  fireEvent.click(await screen.findByRole("button", { name: "Work" }));
+  await act(async () => {});
+  const selected = () =>
+    document.querySelector('[aria-current="page"]')?.ariaLabel;
+  expect(selected()).toBe("Work");
+  first.unmount();
+  const second = await mount("link", [root, link]);
+  expect(selected()).toBe("Work");
+  second.unmount();
+  const compose = await mount(null, [root, link]);
+  expect(selected()).toBe("Work");
+  compose.unmount();
+  await mount("new", [root, link, created]);
+  expect(selected()).toBe("Home");
+  list.unmount();
+});
+
+it("uses the Rail's confirmed revision even if the list cannot refetch definitions", async () => {
+  const { makePluginProject, makeSidebarThread } =
+    await import("../vendor/thread-list/app/model/fixtures");
+  const { defaultPreferences } =
+    await import("../vendor/thread-list/shared/preferences");
+  const sidebarThreads = {
+    projects: ["A", "B"].map((id) => makePluginProject({ id, name: id })),
+    threads: ["A", "B"].map((id) => makeSidebarThread({ id, projectId: id })),
+    sections: [],
+  };
+  const list = renderSlot(
+    app.threadLists[0],
+    {
+      activeThreadId: null,
+      activeProjectId: null,
+      isCompactViewport: false,
+      experimental_scrollElement: document.createElement("div"),
+      onNavigate: () => {},
+    },
+    {
+      sidebarThreads,
+      rpc: {
+        readSpaces: async () => {
+          throw Error("offline");
+        },
+        listPreferences: () => ({ preferences: defaultPreferences() }),
+      },
+    },
+  );
+  renderSlot(rail!, props("rail"), {
+    sidebarNavigation: { items: [PLUGINS], isHomeActive: true },
+    sidebarThreads,
+    sdk: { threads: { list: async () => [] } },
+    rpc: { readSpaces: () => ({ revision: 2, spaces: definitions }) },
+  });
+  fireEvent.click(await screen.findByRole("button", { name: "Work" }));
+  await act(async () => {});
+  expect(document.querySelector('[aria-current="page"]')?.ariaLabel).toBe(
+    "Work",
+  );
+  expect(
+    [...list.container.querySelectorAll("a[data-sidebar-thread-id]")].map(
+      (el) => el.dataset.sidebarThreadId,
+    ),
+  ).toEqual(["A"]);
+});

@@ -1,4 +1,4 @@
-import { useNavigation, useSelection } from "./src/navigation";
+import { useNavigation, useActiveSpace } from "./src/navigation";
 import { Editor } from "./src/editor";
 import { useSpaces } from "./src/use-spaces";
 import { experimental_useSidebarThreads } from "@get-bb/plugin-sdk/app";
@@ -22,15 +22,12 @@ function SpaceRail() {
 function SpaceList(props: PluginThreadListProps) {
   useDrawer(props.onNavigate);
   const paired = usePair("list");
-  const { current } = useSpaces();
-  const id = useSelection();
-  const active = paired
-    ? current?.spaces.find((space) => space.id === id)
-    : null;
+  const selected = useActiveSpace();
+  const active = paired ? selected : undefined;
   return (
     <ThreadList
       {...props}
-      key={active?.id ?? "home"}
+      key={JSON.stringify([active?.id, active?.projectIds])}
       projectIds={active?.projectIds}
     />
   );

@@ -3,7 +3,7 @@ import { z } from "zod";
 export const icons = [
   "Layers",
   "Folder",
-  "BookOpen",
+  "UserRound",
   "Star",
   "Zap",
   "Home",

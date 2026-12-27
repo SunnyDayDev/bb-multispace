@@ -1,6 +1,7 @@
 import { useAtomValue } from "jotai";
 import {
   useSyncExternalStore,
+  useLayoutEffect,
   useEffect,
   useState,
   useRef,
@@ -31,7 +32,16 @@ function subscribe(listener: () => void) {
 function notify() {
   for (const listener of listeners) listener();
 }
-export function useSelection() {
+// Both slots must commit the same revision even when a refresh fails.
+let confirmed: Space | undefined;
+export function useActiveSpace() {
+  return useSyncExternalStore(
+    subscribe,
+    () => confirmed,
+    () => undefined,
+  );
+}
+function useSelection() {
   return useSyncExternalStore(
     subscribe,
     () => memory.selected,
@@ -46,6 +56,14 @@ export function useNavigation(paired: boolean) {
   const id = useSelection();
   const spaces = paired ? (current?.spaces ?? []) : [];
   const active = spaces.find((s) => s.id === id);
+  useLayoutEffect(() => {
+    confirmed = active;
+    notify();
+    return () => {
+      confirmed = undefined;
+      notify();
+    };
+  }, [active]);
   const { threadId } = useBbContext();
   const api = useSdk();
   const archives = useAtomValue(sidebarThreadLifecyclesAtom).includes(

@@ -155,7 +155,7 @@ export function Rail({
               label="Space switch failed. Retry"
               onClick={navigation.retry}
             >
-              <Icon name="RefreshCw" aria-hidden="true" />
+              <Icon name="RotateCcw" aria-hidden="true" />
             </RailButton>
           )}
           {navigation.spaces.map((space) => (
