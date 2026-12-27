@@ -7,3 +7,5 @@ Derived from [get-bb/bb at d7a3c5d](https://github.com/get-bb/bb/tree/d7a3c5d715
 - `ui/` contains the registry files selected by BB's `scripts/lib/plugin-fork.mjs` from `packages/plugin-registry/r` for the two components' alias imports.
 
 When updating, compare both upstream plugins, regenerate the UI from the same revision, check the runtime shims and SDK pin, and rerun the standalone and live checks.
+
+The preference synchronization tests in [tests/preferences-sync.test.ts](../tests/preferences-sync.test.ts) derive from the same upstream revision. The list reads and writes through a validated relay to the original plugin. It refreshes on focus, reconnection and periodically while visible. A failed read retains the layout and makes preferences read-only until a successful refresh.

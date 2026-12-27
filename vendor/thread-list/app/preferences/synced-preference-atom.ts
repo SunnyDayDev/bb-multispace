@@ -4,6 +4,7 @@ import type {
   PreferenceValue,
 } from "../../shared/preferences.js";
 import {
+  layoutUnavailable,
   preferenceValueAtom,
   schedulePreferenceWrite,
 } from "./preferences-sync.js";
@@ -20,6 +21,7 @@ export function createSyncedPreferenceAtom<Key extends PreferenceKey>(
   return atom(
     (get) => get(preferenceValueAtom(key)),
     (get, set, update: SetStateAction<PreferenceValue<Key>>) => {
+      if (get(layoutUnavailable)) return;
       const valueAtom = preferenceValueAtom(key);
       const previous = get(valueAtom);
       const next = typeof update === "function" ? update(previous) : update;

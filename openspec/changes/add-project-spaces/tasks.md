@@ -39,8 +39,8 @@ Work one scenario at a time. For each observable change run its smallest failing
 
 ## 4. Scoped thread list
 
-- [ ] 4.1 Connect the bundled layout preferences and change notifications. Test parity with Home for sort, group, collapse, metadata and visibility settings.
-- [ ] 4.2 Simulate unavailable layout preferences. Verify retry and fallback do not overwrite saved options.
+- [x] 4.1 Connect the bundled layout preferences and change notifications. Test parity with Home for sort, group, collapse, metadata and visibility settings.
+- [x] 4.2 Simulate unavailable layout preferences. Verify retry and fallback do not overwrite saved options.
 - [ ] 4.3 Resolve roots before building project buckets, grouping, reveal and selection. Repeat the three modes, five project sets and five active-thread cases with independently expected root-based IDs. Verify original project IDs are preserved.
 - [ ] 4.4 Test unread and pinned descendants in included and excluded trees. Verify only included activity contributes to rows, More and collapsed summaries, with no extra project header.
 - [ ] 4.5 Test shared read, pin and archive changes across spaces. Verify one BB conversation and consistent state after each action.

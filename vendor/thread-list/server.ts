@@ -34,8 +34,4 @@ export const threadListRpcContract = defineRpcContract({
       .strict(),
     output: z.object({ key: preferenceKeySchema, value: z.unknown() }).strict(),
   },
-  resetPreference: {
-    input: z.object({ key: preferenceKeySchema }).strict(),
-    output: z.object({ key: preferenceKeySchema, value: z.unknown() }).strict(),
-  },
 });
