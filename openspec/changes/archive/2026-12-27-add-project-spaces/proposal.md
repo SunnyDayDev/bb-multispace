@@ -27,6 +27,6 @@ None. This is the first product change in the repository.
 
 ## Impact
 
-Track this work in local Beads issue `bb-multispace-s1c` (see [tracker instructions](../../../.beads/README.md)). A standalone plugin will adapt BB's Rail and Thread list through the two provider slots. It will require ongoing compatibility checks against BB and Session Groups. Users can return to the bundled providers without rebuilding BB.
+Track this work in local Beads issue `bb-multispace-s1c` (see [tracker instructions](../../../../.beads/README.md)). A standalone plugin will adapt BB's Rail and Thread list through the two provider slots. It will require ongoing compatibility checks against BB and Session Groups. Users can return to the bundled providers without rebuilding BB.
 
 The scope excludes a separate chat screen, changes to BB itself, access controls, filtering global search or the global project picker, replacing Top list, a new CLI and any external sync service. The [design](design.md) records the observed BB baseline, proposed defaults and remaining verification work.
