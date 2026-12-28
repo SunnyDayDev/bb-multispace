@@ -267,6 +267,7 @@ it("follows a newly created thread after compose and a link under an included pa
   const mount = async (threadId, threads) => {
     const view = renderSlot(rail!, props("rail"), {
       context: { threadId },
+      sdk: { subscribe: () => () => {} },
       sidebarNavigation: { items: [PLUGINS], isHomeActive: true },
       rpc: { readSpaces: () => ({ revision: 1, spaces: definitions }) },
       sidebarThreads: {
@@ -333,7 +334,7 @@ it("uses the Rail's confirmed revision even if the list cannot refetch definitio
   renderSlot(rail!, props("rail"), {
     sidebarNavigation: { items: [PLUGINS], isHomeActive: true },
     sidebarThreads,
-    sdk: { threads: { list: async () => [] } },
+    sdk: { subscribe: () => () => {}, threads: { list: async () => [] } },
     rpc: { readSpaces: () => ({ revision: 2, spaces: definitions }) },
   });
   fireEvent.click(await screen.findByRole("button", { name: "Work" }));

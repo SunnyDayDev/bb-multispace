@@ -8,7 +8,14 @@ const hosts = [];
 function server() {
   const { bb, harness } = createFakePluginHost({
     pluginId: "multispace",
-    sdk: { projects: { list: async () => [{ id: "A", name: "App" }] } },
+    sdk: {
+      projects: {
+        list: async () => [
+          { id: "A", name: "App", kind: "standard" },
+          { id: "private", name: "Personal", kind: "personal" },
+        ],
+      },
+    },
   });
   hosts.push(harness);
   plugin(bb);
@@ -16,6 +23,7 @@ function server() {
     harness.callRpc(method, input, { experimental_user: { id } });
   return {
     bb,
+    add: (input) => call("addProjectToSpace", input),
     save: (input) => call("saveSpaces", input),
     read: (id = "one") => call("readSpaces", null, id),
   };
@@ -91,4 +99,32 @@ it("round-trips an expanded icon alongside all original space icons", async () =
   }));
   await host.save({ revision: 0, spaces });
   expect(await host.read()).toEqual({ revision: 1, spaces });
+});
+
+it("appends once to the latest renamed space for the calling user", async () => {
+  const host = server();
+  const renamed = { ...space, name: "Team", projectIds: [] };
+  await host.save({ revision: 0, spaces: [renamed] });
+  const input = { spaceId: "work", projectId: "A" };
+  await host.add(input);
+  await host.add(input);
+  expect(await host.read()).toEqual({
+    revision: 2,
+    spaces: [{ ...renamed, projectIds: ["A"] }],
+  });
+  expect((await host.read("two")).spaces).toEqual([]);
+});
+
+it("refuses additions to a missing space or from a missing or personal project", async () => {
+  const host = server();
+  await host.save(initial);
+  for (const input of [
+    { spaceId: "gone", projectId: "A" },
+    { spaceId: "work", projectId: "missing" },
+    { spaceId: "work", projectId: "private" },
+    { spaceId: "work", projectId: "A", owner: "two" },
+  ]) {
+    await expect(host.add(input)).rejects.toThrow();
+    expect(await host.read()).toEqual({ ...initial, revision: 1 });
+  }
 });

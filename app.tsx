@@ -1,4 +1,5 @@
 import { useNavigation, useActiveSpace } from "./src/navigation";
+import { NativeProjectCreation } from "./src/native-creation";
 import { Editor } from "./src/editor";
 import { useSpaces } from "./src/use-spaces";
 import { experimental_useSidebarThreads } from "@get-bb/plugin-sdk/app";
@@ -12,9 +13,17 @@ import { Rail, RailNewThreadButton } from "./vendor/navigation/Rail.js";
 
 function SpaceRail() {
   const paired = usePair("rail");
+  const navigation = useNavigation(paired);
   return (
     <div className="contents" data-multispace-paired={paired}>
-      <Rail navigation={useNavigation(paired)} />
+      {navigation.active && navigation.isHomeActive && (
+        <NativeProjectCreation
+          key={navigation.active.id}
+          spaceId={navigation.active.id}
+          addProject={navigation.addProject}
+        />
+      )}
+      <Rail navigation={navigation} />
     </div>
   );
 }

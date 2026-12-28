@@ -13,20 +13,26 @@ export function useSpaces() {
   const generation = useRef(0);
   const [current, setCurrent] = useState<Collection | null>(null);
   const [error, setError] = useState(false);
+  const confirm = useCallback((data: Collection) => {
+    setCurrent((old) => (old && old.revision >= data.revision ? old : data));
+    setError(false);
+  }, []);
+  const addProject = useCallback(
+    async (spaceId: string, projectId: string) => {
+      const saved = await rpc.call("addProjectToSpace", { spaceId, projectId });
+      confirm(collection.parse(saved));
+    },
+    [rpc, confirm],
+  );
   const reload = useCallback(async () => {
     const token = ++generation.current;
     try {
       const data = collection.parse(await rpc.call("readSpaces", null));
-      if (token === generation.current) {
-        setCurrent((old) =>
-          old && old.revision >= data.revision ? old : data,
-        );
-        setError(false);
-      }
+      if (token === generation.current) confirm(data);
     } catch {
       if (token === generation.current) setError(true);
     }
-  }, [rpc]);
+  }, [rpc, confirm]);
   useEffect(() => {
     if (connection !== "reconnecting") void reload();
     return () => {
@@ -35,6 +41,7 @@ export function useSpaces() {
   }, [connection, reload]);
   useRealtime("spaces-changed", reload);
   return {
+    addProject,
     current,
     error,
     reload,
