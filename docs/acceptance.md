@@ -61,6 +61,18 @@ Each row names scenarios from the corresponding capability. Run the linked tests
 | Sparse results, Archived child arrives before its root, Root lookup fails temporarily, Exhausted archive, Failed or stalled load | [Page tests](../tests/pages.test.tsx) and scope tests simulate cumulative pages, late failure, no progress, omitted parent, retry and exhaustion. |
 | Layout service unavailable | Blocked the preferences read, confirmed recovery with Retry. Preference tests verify no fallback writes. |
 
+## Native project creation
+
+Tested the local change on a separate BB 0.52.0 server in Docker with two Chrome contexts and synthetic folders. No message was sent.
+
+- **Add from an empty space and leave compose.** Work gained Epsilon immediately. Personal in the other window stayed empty. No thread was created.
+- **Reuse or cancel.** Closing the native dialog in Personal and then choosing the existing Epsilon folder made no membership requests. Creating Zeta in Home made none either.
+- **Independent windows and persistence.** Concurrent additions put Eta in Work and Theta in Personal. Both windows returned to Home on reload. The saved project IDs were intact and selecting Personal opened compose for Theta.
+- **Save interrupted.** Blocking only the membership RPC for Kappa showed a notice directing the user to Multispace settings. Home retained Kappa and Work did not gain it.
+- **List and synchronization.** With project grouping and empty projects visible, Lambda appeared immediately in Work and Home. The other window showed only Theta until switching to Work, where it also showed Lambda.
+
+The Rail's route-bound composer returned a null project ID in this build. The active composer exposed the selected ID. The [adapter tests](../tests/assignment.test.tsx) simulate late delivery, provider loss and a failed save. [Storage tests](../tests/storage.test.ts) cover target deletion, access checks, repeat delivery and preserved edits. The desktop OS folder chooser and clients without HTTP status in resource timing were not exercised.
+
 ## Limits
 
 The isolated server had no agent credentials. Synthetic threads can report provisioning errors and HTTP 409 for storage location with either provider. No live agent prompt was submitted. Post-creation routing, paging failures, virtual rows and stored pin reordering use controlled fixtures. Pointer drag across a large real archive and full visual parity for every metadata combination remain unverified. Session Groups emitted a menu trigger class warning in Chrome. It did not prevent grouping or the tested actions. Experimental BB slots and upstream list changes require renewed comparison on upgrades.

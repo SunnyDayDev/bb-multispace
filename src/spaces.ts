@@ -57,7 +57,7 @@ export const icons = [
   "Lock",
   "SecurityCheck",
 ] as const;
-const id = z.string().trim().min(1).max(128);
+export const id = z.string().trim().min(1).max(128);
 const space = z.strictObject({
   id,
   name: z.string().trim().min(1).max(80),

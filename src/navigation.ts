@@ -49,7 +49,7 @@ function useSelection() {
   );
 }
 export function useNavigation(paired: boolean) {
-  const { current } = useSpaces();
+  const { current, addProject } = useSpaces();
   const navigate = useBbNavigate();
   const { projects, threads, status } = experimental_useSidebarThreads();
   const { isHomeActive } = experimental_useSidebarNavigation();
@@ -184,5 +184,5 @@ export function useNavigation(paired: boolean) {
     if (failed.id === id) setAttempt((n) => n + 1);
     else void choose(spaces.find((s) => s.id === failed.id) ?? null);
   }
-  return { spaces, active, choose, failed, retry };
+  return { spaces, active, choose, failed, retry, addProject, isHomeActive };
 }
