@@ -19,6 +19,10 @@
 - All 48 symbols rendered. A saved new icon matched the Rail after reload. The original eight keys still round-trip. The final choice was reachable by vertical scrolling at compact width.
 - The frame matched inactive icons in both themes. Only the current destination was highlighted. Home remained usable without a frame when no spaces were available.
 
+### Automatic project membership
+
+[Projects added through BB's native picker](changes/archive/2026-12-28-auto-assign-new-projects/proposal.md) join the active named space before the first message. See [matching tests](../tests/creation.test.ts), [provider tests](../tests/assignment.test.tsx), [storage tests](../tests/storage.test.ts) and [two-window verification](../docs/acceptance.md#native-project-creation).
+
 ## Coverage policy
 
 Cover all customer-visible product logic. Specify scenarios before changing behavior. Group requirements by capability in `openspec/specs/<capability>/spec.md`. Include product rules, CLI, UI, API, plugin and adapter behavior, visible errors and recovery. Each change needs the expected outcome and a negative or boundary case.
@@ -26,8 +30,6 @@ Cover all customer-visible product logic. Specify scenarios before changing beha
 Keep development processes, repository maintenance, CI, helper scripts, tooling, model choices, weights and configuration details in [documentation](../docs/README.md). For mixed work specify only the customer impact. An adapter failure shown to the user belongs here. The CI command that tests it belongs in development documentation.
 
 ## Gaps and active changes
-
-[Automatic project membership](changes/auto-assign-new-projects/proposal.md) changes project membership, creation in compose and durable settings. See [matching tests](../tests/creation.test.ts), [provider tests](../tests/assignment.test.tsx) and [storage tests](../tests/storage.test.ts).
 
 When a touched path lacks coverage, inspect code and tests or reproduce with synthetic data. First capture current behavior and directly related scenarios in the baseline. Describe the requested difference separately in the change delta.
 
