@@ -27,6 +27,8 @@ Keep development processes, repository maintenance, CI, helper scripts, tooling,
 
 ## Gaps and active changes
 
+[Automatic project membership](changes/auto-assign-new-projects/proposal.md) changes project membership, creation in compose and durable settings. See [matching tests](../tests/creation.test.ts), [provider tests](../tests/assignment.test.tsx) and [storage tests](../tests/storage.test.ts).
+
 When a touched path lacks coverage, inspect code and tests or reproduce with synthetic data. First capture current behavior and directly related scenarios in the baseline. Describe the requested difference separately in the change delta.
 
 Run `npx --no-install openspec list --specs` for baselines and `npx --no-install openspec list` for active work. Read the proposal, design, delta specs and tasks under [changes](changes/). After review, sync and update this index before moving the change to the [archive](changes/archive/).
